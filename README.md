@@ -14,11 +14,11 @@ For any application that supports Agent Skills, copy the full `skills/engineerin
 Register this repository as a marketplace and install the plugin.
 
 ```sh
-codex plugin marketplace add dpmedeiros/engineering-writing --ref main
+codex plugin marketplace add dpmedeiros/agent-engineering-writing-plugin --ref main
 codex plugin add engineering-writing@engineering-writing
 ```
 
-From a local clone, use `codex plugin marketplace add .` in place of the first command. On a desktop client that supports repository marketplaces, add `dpmedeiros/engineering-writing` in the Plugins directory and install **Engineering writing**. [OpenAI plugin packaging guide](https://developers.openai.com/plugins/build/plugins)
+From a local clone, use `codex plugin marketplace add .` in place of the first command. On a desktop client that supports repository marketplaces, add `dpmedeiros/agent-engineering-writing-plugin` in the Plugins directory and install **Engineering writing**. [OpenAI plugin packaging guide](https://developers.openai.com/plugins/build/plugins)
 
 Start a new chat and select a skill. In Codex, you can also use `$engineering-writing:engineering-writing` or `$engineering-writing:architectural-reduction-review`.
 
@@ -32,6 +32,6 @@ Edit the writing rules in `skills/engineering-writing/WRITING.md` and its linked
 
 ## Support and license
 
-Daniel Medeiros maintains the plugin. Use [GitHub Issues](https://github.com/dpmedeiros/engineering-writing/issues) for questions and bug reports. See the [privacy policy](PRIVACY.md) and [terms of service](TERMS.md).
+Daniel Medeiros maintains the plugin. Use [GitHub Issues](https://github.com/dpmedeiros/agent-engineering-writing-plugin/issues) for questions and bug reports. See the [privacy policy](PRIVACY.md) and [terms of service](TERMS.md).
 
 Licensed under [Apache-2.0](LICENSE).

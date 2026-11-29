@@ -1,12 +1,12 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "engineering-writing",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Guidance for engineering communication and architectural reduction review.",
   "author": {
     "name": "Daniel Medeiros"
   },
-  "repository": "https://github.com/dpmedeiros/engineering-writing",
+  "repository": "https://github.com/dpmedeiros/agent-engineering-writing-plugin",
   "license": "Apache-2.0",
   "keywords": ["engineering", "writing", "documentation", "editing"],
   "extensions": {
@@ -17,10 +17,10 @@
         "longDescription": "Draft and revise technical documentation, explanations, PR descriptions, review comments, and engineering updates. Give readers context, explain causal steps, and keep claims grounded in evidence. Adapt the defaults to your audience, voice, templates, and project conventions. Run an architectural reduction review to find the smallest design that meets current requirements and trace what can be removed when a proposal is rejected. Research, code validation, and sending or publishing remain part of the surrounding workflow.",
         "developerName": "Daniel Medeiros",
         "category": "Productivity",
-        "websiteURL": "https://github.com/dpmedeiros/engineering-writing",
-        "supportURL": "https://github.com/dpmedeiros/engineering-writing/issues",
-        "privacyPolicyURL": "https://github.com/dpmedeiros/engineering-writing/blob/main/PRIVACY.md",
-        "termsOfServiceURL": "https://github.com/dpmedeiros/engineering-writing/blob/main/TERMS.md",
+        "websiteURL": "https://github.com/dpmedeiros/agent-engineering-writing-plugin",
+        "supportURL": "https://github.com/dpmedeiros/agent-engineering-writing-plugin/issues",
+        "privacyPolicyURL": "https://github.com/dpmedeiros/agent-engineering-writing-plugin/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/dpmedeiros/agent-engineering-writing-plugin/blob/main/TERMS.md",
         "logo": "./assets/icon.png",
         "composerIcon": "./assets/icon.png",
         "capabilities": ["Draft engineering prose", "Revise technical explanations", "Run architectural reduction reviews"],
@@ -40,7 +40,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Moved the plugin to its own repository and added a standalone architectural reduction review skill. Both skills use portable instructions."
+        "release_notes": "Updated installation and support links after the repository rename."
       }
     }
   }

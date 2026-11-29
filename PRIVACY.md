@@ -14,7 +14,7 @@ The plugin adds no cookies, advertising trackers, or data collection code. The a
 
 ## Public support on GitHub
 
-Support is available through [GitHub Issues](https://github.com/dpmedeiros/engineering-writing/issues). When you open an issue or comment, the maintainer can see the information you choose to publish, including your GitHub username and the issue's text and attachments. These posts are public; include only information you are comfortable sharing publicly.
+Support is available through [GitHub Issues](https://github.com/dpmedeiros/agent-engineering-writing-plugin/issues). When you open an issue or comment, the maintainer can see the information you choose to publish, including your GitHub username and the issue's text and attachments. These posts are public; include only information you are comfortable sharing publicly.
 
 The maintainer uses support information to answer questions and maintain the plugin. Public support records may remain available on GitHub until they are edited or removed. To request removal of content the maintainer controls, open a support issue that identifies the content without repeating sensitive information.
 

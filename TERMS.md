@@ -20,7 +20,7 @@ The Apache-2.0 license applies to the plugin package. Rights concerning your inp
 
 The maintainer charges no fee for this plugin and provides no paid service through it. Your AI application or hosting provider may charge for its own services.
 
-Report questions or problems through [GitHub Issues](https://github.com/dpmedeiros/engineering-writing/issues). Support has no guaranteed response time. Updates, compatibility with particular application versions, and continued availability are not guaranteed.
+Report questions or problems through [GitHub Issues](https://github.com/dpmedeiros/agent-engineering-writing-plugin/issues). Support has no guaranteed response time. Updates, compatibility with particular application versions, and continued availability are not guaranteed.
 
 ## Warranty and liability
 
