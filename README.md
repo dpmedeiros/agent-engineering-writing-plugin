@@ -9,6 +9,17 @@ Two standalone skills for engineering communication and design review.
 
 For any application that supports Agent Skills, copy the full `skills/engineering-writing/` or `skills/architectural-reduction-review/` folder into that application's skills directory. Ask for the skill by name using the application's usual method.
 
+### Install as a Claude Code plugin
+
+Register this repository as a marketplace and install the plugin.
+
+```sh
+claude plugin marketplace add dpmedeiros/agent-engineering-writing-plugin
+claude plugin install engineering-writing@engineering-writing
+```
+
+From a local clone, use `claude plugin marketplace add .` in place of the first command. Start a new session and ask for a skill by name, or run `/engineering-writing:engineering-writing` or `/engineering-writing:architectural-reduction-review`.
+
 ### Install as a Codex plugin
 
 Register this repository as a marketplace and install the plugin.

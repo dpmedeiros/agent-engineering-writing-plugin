@@ -1,0 +1,11 @@
+{
+  "name": "engineering-writing",
+  "description": "Guidance for engineering communication and architectural reduction review.",
+  "author": {
+    "name": "Daniel Medeiros"
+  },
+  "homepage": "https://github.com/dpmedeiros/agent-engineering-writing-plugin",
+  "repository": "https://github.com/dpmedeiros/agent-engineering-writing-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["engineering", "writing", "documentation", "editing"]
+}

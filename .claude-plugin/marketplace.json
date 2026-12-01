@@ -1,0 +1,17 @@
+{
+  "name": "engineering-writing",
+  "owner": {
+    "name": "Daniel Medeiros"
+  },
+  "metadata": {
+    "description": "Engineering writing and architectural reduction review skills."
+  },
+  "plugins": [
+    {
+      "name": "engineering-writing",
+      "source": "./",
+      "description": "Guidance for engineering communication and architectural reduction review.",
+      "category": "productivity"
+    }
+  ]
+}
