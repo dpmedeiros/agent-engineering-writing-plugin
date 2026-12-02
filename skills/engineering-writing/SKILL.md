@@ -27,6 +27,6 @@ Read the reference that fits the deliverable. For a mixed task, read each releva
 
 ## Revise and deliver
 
-Check the draft against the applicable sections of [WRITING.md](WRITING.md) and the selected reference. Follow [Humanizing pass](WRITING.md#humanizing-pass) for written drafts and [Chat replies](WRITING.md#chat-replies) for replies in the current chat.
+Check the draft against the applicable sections of [WRITING.md](WRITING.md) and the selected reference. Follow [Humanizing pass](WRITING.md#humanizing-pass) for expansive written drafts and [Chat replies](WRITING.md#chat-replies) for replies in the current chat.
 
 Return the requested writing. Scale accompanying notes to the task; ordinary rewrites can stand on their own.

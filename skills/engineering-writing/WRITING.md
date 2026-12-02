@@ -47,6 +47,15 @@ Apply this pass to the content, not just its wording. Do it after drafting and b
 - **Preserve essential precision.** Never cut a requirement, invariant, condition, failure rule or edge case if doing so would change how the system is understood, built, tested or operated. Move exhaustive detail to a reference section when it interrupts the main explanation.
 - **Judge density, not a word-count target.** A short, incomplete document is not better than a longer, useful one. Make every remaining sentence earn its place.
 
+### Never cut
+These survive every compression pass and length limit when the message has them.
+
+- **The ask, its deadline and any blocker.** Say what you need, by when, and who holds what you're waiting on.
+- **Caveats and bad news.** Keep any caveat that would change the reader's decision. Put bad news early, in plain words.
+- **Cost, risk and anything irreversible.**
+- **Credit and apology.** Credit whoever did the work by name. When an apology is owed, give it in one line with no defense attached.
+- **What the reader asked to see in full.** That request outranks the length limits.
+
 ## Chat replies
 - **Check every reply before sending.** Apply the writing rules to progress updates, explanations, clarifying questions and final answers, including short operational replies. Revise any violations before sending.
 - **Skip stock openers and closers.** No "Great question" or similar praise, no closing offers ("Let me know if…"), and no recap of what the reply just said.
@@ -81,6 +90,6 @@ Verbal tics common in Claude-generated writing:
 ## Humanizing pass
 Run the editorial compression pass first. Humanizing makes the remaining prose sound natural; it does not replace decisions about what belongs in the document.
 
-If a skill for making prose sound more natural is available, use it on every written draft before finalizing, including a single sentence or table cell. Written drafts include files, commit bodies, MR/PR descriptions, review comments, status updates, summaries, and Jira, Confluence, Mattermost, or Slack content. Apply the writing rules directly to replies in the current chat, including the check under [Chat replies](#chat-replies).
+If a skill for making prose sound more natural is available, use it on expansive written drafts before finalizing: documents with sections, such as READMEs, design docs, runbooks and MR/PR descriptions, and any other draft longer than three paragraphs. For shorter writing, including a sentence, table cell, commit body, review comment, status update, or Jira, Confluence, Mattermost, or Slack message, apply the writing rules directly. Replies in the current chat follow [Chat replies](#chat-replies).
 
 Any draft follows the style rules above directly when the skill isn't installed. For agent and skill definitions, keep the precision the instructions require — humanize tone and phrasing, but don't blur exact trigger conditions, parameter names, or specified behavior into vaguer prose.

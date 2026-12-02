@@ -4,7 +4,7 @@ Use [Reader context](../WRITING.md#reader-context) for the recipient's starting 
 
 ## Address the recipient
 
-When action is needed, say who should act, what they should decide or do, and the deadline if one is known. Preserve the supplied date's precision; a missing year or time zone needs clarification when it changes the meaning. Match the conversation's conventions, including email greetings or sign-offs where appropriate.
+When action is needed, say who should act and what they should decide or do, and keep the deadline per [Never cut](../WRITING.md#never-cut). Preserve the supplied date's precision; a missing year or time zone needs clarification when it changes the meaning. Match the conversation's conventions, including email greetings or sign-offs where appropriate.
 
 For review comments, distinguish a defect from a preference or open question.
 
