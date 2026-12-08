@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "engineering-writing",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Guidance for engineering communication and architectural reduction review.",
   "author": {
     "name": "Daniel Medeiros"
@@ -40,7 +40,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Added a never-cut list for asks, deadlines, caveats, risk, credit and apology. Limited the humanizing pass to expansive drafts."
+        "release_notes": "Claude Code sessions are now told to read the writing guide at start and after compaction, and the skill reads it only when it is not already in context."
       }
     }
   }

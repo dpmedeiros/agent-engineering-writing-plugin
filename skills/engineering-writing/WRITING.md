@@ -5,7 +5,7 @@ Every section applies to all writing, except where a rule says otherwise. Rules 
 
 Use judgment, not a checklist, when applying these rules. Requirements to supply context, examples, or causal detail apply only when the reader needs them. A complete explanation can be one sentence.
 
-Read this file before the first user-facing reply in a session and reuse its rules throughout the session. Reread it if the file changes, its contents are no longer available after compaction, or a specific uncertainty requires checking a passage.
+Have this file in context before the first user-facing reply in a session and reuse its rules throughout the session. These rules are high priority, so keep them when a conversation is summarized. The Claude Code plugin tells you to read it at session start and after compaction. Reread it when the file changes, when its contents are no longer in context, or when a specific uncertainty requires checking a passage.
 
 ## Voice and wording
 - **Adopt an informal tone.** Write like a knowledgeable colleague talking through the work: direct, natural and approachable. Use contractions when they fit, keep technical details precise, and avoid stiff or ceremonial wording.

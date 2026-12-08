@@ -9,7 +9,7 @@ Draft and revise engineering communication using [WRITING.md](WRITING.md), the s
 
 ## Read the guide
 
-Before drafting any output, including the current chat reply, read [WRITING.md](WRITING.md). Follow its session reuse and rereading instructions throughout the task.
+Before drafting any output, including the current chat reply, make sure [WRITING.md](WRITING.md) is in your context, and read it if it isn't. Follow its session reuse and rereading instructions throughout the task.
 
 ## Establish the task
 
