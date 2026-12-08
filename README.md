@@ -20,6 +20,8 @@ claude plugin install engineering-writing@engineering-writing
 
 From a local clone, use `claude plugin marketplace add .` in place of the first command. Start a new session and ask for a skill by name, or run `/engineering-writing:engineering-writing` or `/engineering-writing:architectural-reduction-review`.
 
+The plugin also tells every Claude Code session to read `WRITING.md` before its first reply and to keep the rules through compaction. The session-start hook fires at the start and again after each compaction. The hook prints one instruction, not the guide, because Claude Code truncates injected hook output at about 10,000 characters and the guide is 12.7 KB. The skill reads the guide itself only when it isn't already in context.
+
 ### Install as a Codex plugin
 
 Register this repository as a marketplace and install the plugin.
