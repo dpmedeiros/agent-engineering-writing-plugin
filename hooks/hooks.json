@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo \"Read ${CLAUDE_PLUGIN_ROOT}/skills/engineering-writing/WRITING.md in full before your first user-facing reply in this session. These writing rules are high priority: keep them in your context for the whole session, including when the conversation is compacted, and read the file again after compaction if they are no longer in your context.\""
+            "command": "echo \"Read ${CLAUDE_PLUGIN_ROOT}/skills/engineering-writing/WRITING.md in full before your first user-facing reply. Its opening paragraphs say when to read it again.\""
           }
         ]
       }
