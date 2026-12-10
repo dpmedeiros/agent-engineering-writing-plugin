@@ -1,13 +1,13 @@
 # Change summaries
 
-Use [Voice and wording](../WRITING.md#voice-and-wording) for finished changes, [Honesty](../WRITING.md#honesty) for validation claims, and [Length and structure](../WRITING.md#length-and-structure) for commit bodies and PR/MR descriptions. Apply [Technical documentation](documentation.md#technical-documentation) to PR/MR descriptions as directed by the guide.
+Use [Voice and wording](../WRITING.md#voice-and-wording) for finished changes, [Reader context](../WRITING.md#reader-context) for context and explanations, and [Honesty](../WRITING.md#honesty) for validation claims. For commit bodies and descriptions of pull requests and merge requests, follow [Length and structure](../WRITING.md#length-and-structure). Apply [Technical documentation](documentation.md#technical-documentation) to pull request and merge request descriptions.
 
 ## Match the destination
 
-A commit body can be shorter when the subject and diff supply context. Release notes should focus on behavior relevant to their users. A progress update should distinguish finished work from what remains.
+Focus release notes on behavior relevant to their users. In a progress update, say what is finished and what remains.
 
 ## Illustrative change summary
 
-> Batched repository writes in groups of up to 100 events. Preserved event order and which writes commit together.
+> The update prevented the importer from skipping events after a failed write. The importer saves the events and advances its checkpoint in a single database transaction. If a write fails, the database rolls back both changes, so the importer reads the same events on its next attempt.
 >
-> `cargo check` passed. Tests and benchmarks were not run, so performance impact remains unmeasured.
+> I ran `cargo check`, which passed. Tests and benchmarks remain pending, so runtime behavior and performance are still unverified.

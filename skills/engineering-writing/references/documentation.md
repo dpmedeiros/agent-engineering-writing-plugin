@@ -5,11 +5,10 @@ Use [Reader context](../WRITING.md#reader-context) for explanations and terms. A
 ## Technical documentation
 Applies to anything with sections a reader can stop at early — READMEs, design/architecture docs, runbooks, skill/agent docs, reference guides.
 
-- **Keep the opening short.** Apply the explanation order in [Reader context](../WRITING.md#reader-context). Use a one-line description or a summary of at most three sentences. Put details in the sections below.
-- **Give the reader a reason to care before introducing the machinery.** State the concrete problem or useful result briefly, then show only the parts needed to understand it. Skip introductory context when the title or opening already makes the purpose clear.
-- **Keep the main explanation easy to follow.** Apply [Voice and wording](../WRITING.md#voice-and-wording) and the example guidance in [Reader context](../WRITING.md#reader-context). Put detailed requirements and exceptions in later sections. Keep prerequisites and qualifications beside the claims they affect.
+- **Orient the reader in the opening.** Give the reader the purpose and starting conditions as you begin the explanation. Follow the order in [Reader context](../WRITING.md#reader-context).
+- **Keep the main explanation easy to follow.** Apply [Voice and wording](../WRITING.md#voice-and-wording) and the example guidance in [Reader context](../WRITING.md#reader-context). Keep prerequisites, requirements and exceptions beside the claims they affect.
 - **Order sections by how often a reader needs them.** Common path first; edge cases, advanced configuration, and rare failure modes later or in a linked reference.
-- **Push deep detail out of the main flow.** Full option lists, implementation internals, and exhaustive edge cases belong in subsections, appendices, or separate reference files.
+- **Put optional detail where readers can look it up.** Use subsections, appendices or reference files for full option lists, implementation internals and exhaustive edge cases when the main explanation stands on its own.
 - **Don't require later sections to understand earlier ones.** A reader should be able to stop after any section and have a correct, if incomplete, understanding.
 - **Maintain design documentation with the design.** When code introduces or changes a design, update the affected documentation. Revise existing sections in place and add a section only for a concept they do not already cover.
 
@@ -23,7 +22,7 @@ Keep one interface definition instead of repeating it in a table or another rend
 
 Applies when explaining a process, design or behavior.
 
-- **Make necessary causal steps explicit.** For workflows where the sequence matters, state the goal and prerequisites, who performs each operation, what it reads or writes, and the result. Include intermediate steps needed to explain the outcome, but don't turn a simple operation into an exhaustive walkthrough.
+- **Describe each operation in order.** State the goal and prerequisites, then explain who performs each operation, what it reads or writes, and what it produces. Use [Reader context](../WRITING.md#reader-context) to show how each result leads to the next operation.
 - **Name the kind of commit.** When discussing both databases and version control, distinguish database transaction commits from Git commits.
 - **Use diagrams freely when they clarify the subject.** Show workflows, ownership, dependencies, state changes or comparisons when a picture makes the relationship easier to follow. Define terms before the diagram and explain its relevant result or example afterward. Match the detail to the audience: technical diagrams can show concrete objects and which changes commit together; investor diagrams should show simple user journeys and benefits.
 

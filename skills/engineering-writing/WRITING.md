@@ -3,58 +3,56 @@ Write like an engineer describing their own diff, not like a product announcemen
 
 Every section applies to all writing, except where a rule says otherwise. Rules marked "when describing finished changes" cover commit bodies, merge request (MR) and pull request (PR) descriptions, and status updates on finished work. Use concise imperative commit subjects unless the repository defines another convention. Apply [Technical documentation](references/documentation.md#technical-documentation) to both MR and PR descriptions.
 
-Use judgment, not a checklist, when applying these rules. Requirements to supply context, examples, or causal detail apply only when the reader needs them. A complete explanation can be one sentence.
+Choose examples and background that help the reader follow the explanation. Follow the [reader context rules](#reader-context) when deciding what the explanation must include.
 
 Have this file in context before the first user-facing reply in a session and reuse its rules throughout the session. These rules are high priority, so keep them when a conversation is summarized. Reread it when the file changes, when its contents are no longer in context, or when a specific uncertainty requires checking a passage.
 
 ## Voice and wording
 - **Adopt an informal tone.** Write like a knowledgeable colleague talking through the work: direct, natural and approachable. Use contractions when they fit, keep technical details precise, and avoid stiff or ceremonial wording.
-- **When describing finished changes, lead with the verb, past tense.** "Moved the loop into…", "Preserved the original code…" — not "The workflow now…", "This change adds…", or subject-heavy sentences.
+- **Write complete, grammatical sentences.** Apply this to prose in bullets, change summaries and short replies as well as paragraphs. Spell out technical terms, acronyms and abbreviations on first use, and define specialized terms, concepts, ticket keys and internal tools where they first appear. Express relationships in words so readers can follow them without decoding shorthand or arrows such as `->` or `→`. Preserve exact syntax in code, commands, identifiers and formal notation.
+- **Describe finished changes in the past tense.** Name what changed and who or what did it. For example, "The update moved validation ahead of the first database write."
 - **Use plain words and simple sentences.** Apply this to prose, headings, column headers and labels. Write "how it was created" for "provenance" when the technical term adds nothing. Reuse a plain verb like "removed" when it still fits. Cut words that add no meaning. Avoid "boundary" and "boundaries" in prose. Name the specific scope, responsibility, permission, dependency or transition instead.
 - **Keep prose human and engaging.** Give the writing some punch and personality where the audience allows it. Choose concrete verbs and interesting, precise wording; keep technical meaning intact. Humor and warmth should help the reader follow the subject.
 - **Write with rhythm.** Vary sentence length, structure and openings. Let a longer sentence carry a connected explanation, then use a shorter one to focus attention. Read the passage aloud and revise sentences that repeat the same pattern. Give each sentence a purpose and use emphasis where the meaning calls for it.
-- **Bullets over paragraphs** for anything that lists changes; skip transitions like "Separately," / "Along the way," / "Additionally,".
-- **When describing finished changes, name the payoff when there is one** ("…which simplified the protect script"), but don't invent one.
+- **Use bullets for lists of changes.** Start each item with the change it describes.
+- **When describing finished changes, explain any observed benefit.**
 - **Prefer specific numbers and absolute dates** to "a few" or "recently".
-- **Don't state the obvious.** Cut a clause that restates what the previous clause already implies. Example: "if no strategy matches and the template has a `{version}` segment, the verb degrades to the override or a clear error — never a crash." You don't need "never a crash" here; it follows from the description just given.
-- **Know when to stop.** Once a point is clear, move on. Don't restate it to emphasize its importance or demonstrate thoroughness.
 
 ## Honesty
 - **Report exactly what happened.** If a check compiled the tests, say it compiled them. Keep separate steps distinct, and state limitations that affect the result, including failures that occur most of the time.
-- **Label the basis and status of claims.** Distinguish observed facts, documented behavior, inference and uncertainty. Keep implemented behavior separate from proposed work. Label APIs as implemented or proposed, and mark illustrative examples and pseudocode so readers cannot mistake them for delivered interfaces.
+- **Label the basis and status of claims.** Distinguish observed facts, documented behavior, inference and uncertainty. Keep implemented behavior separate from proposed work. Label application programming interfaces (APIs) as implemented or proposed, and mark illustrative examples and pseudocode so readers cannot mistake them for delivered interfaces.
 
 ## Reader context
-- **Make each page stand alone without overexplaining.** Supply only the purpose, starting conditions and context needed to understand it without the conversation that produced it. Don't explain familiar engineering concepts unless their behavior here is unusual. When editing because of feedback, don't add a clause stating the reason for the edit; a reader days or weeks later won't know that context. Example: "`DEFAULT_PROFILE` is intentional, not a gap to close with an error" answers a question the reader never asked. Write "`DEFAULT_PROFILE` is intentional".
-- **Lead with the answer and order explanations from answer to consequence.** Put the concrete answer or result first, then define the relevant things or starting conditions. Describe what changes, why it changes and the consequence, in that order. Assume a capable reader who may not know the subject's internal details.
-- **State the current end state, not the reasoning path that led there.** Don't narrate the chain of decisions, alternatives considered, or how an artifact evolved — it bloats the document and overwhelms the reader. Architecture and design docs are the one exception: they may include a single level of rationale for why the current state is what it is, but never the full history behind it. State requirements directly as system rules; keep stakeholder attribution in approval or decision records.
-- **Lead with the operation and its governing condition.** Explain what someone does or what the system allows. Preserve the actor, scope, prerequisites and consequence. Introduce specialized terms when the reader needs them, and define them in the sentence where they become useful or immediately afterward. For example, "To read captured bytes, core checks that the capture's **grant**, its recorded permission to retain and supply those bytes, remains valid." Expand abbreviations and explain ticket keys and internal tools at first use. Bold a specialized term at its first definition, keep identifiers in code formatting and explain ordinary qualifiers through the rule. Keep glossaries, record dictionaries and formal type declarations as lookup references.
-- **Connect concepts to the task when needed.** Explain what is being achieved, how it works and why it matters only to the extent the intended reader needs. Use a small concrete example for an unfamiliar concept or causal relationship, not for a point that's already clear. Include quantities or units when they clarify the result.
+- **Make each explanation self-contained.** State the problem or question, the starting conditions and the context a reader needs to follow the explanation without access to the conversation that produced it. Explain how and why an approach works or where and why it fails.
+- **Explain how the evidence supports the conclusion.** If the opening sentence states the conclusion, begin the supporting explanation in the very next sentence. State the facts and assumptions the conclusion depends on, then walk through every intermediate step in order and explain how it leads to the next. When the explanation comes first, end with the recommendation or fix.
+- **Document why the current design works the way it does.** Include the reasons for decisions that affect how the system is used, implemented or reviewed. State requirements directly as system rules. Keep stakeholder attribution and change history in the relevant approval or decision records.
+- **Name the operation and its governing condition.** Explain what someone does or what the system allows. Preserve the actor, scope, prerequisites and consequence. Bold specialized terms at their first definition and keep identifiers in code formatting. Keep glossaries, record dictionaries and formal type declarations as lookup references.
+- **Use concrete examples when they help explain an unfamiliar concept or causal relationship.** Include quantities and units when they clarify the result.
 
 ## Length and structure
-- **Cut detail for human readers.** Keep lists to 5 bullets or fewer and paragraphs to 4 sentences or fewer. These are upper bounds, not targets. Don't create extra sections or paragraphs to fit material that should be cut. Split a necessary longer list by topic.
-- **Exceptions to the length limits.** Agent-facing prompts, evaluation suites, and skill definitions may be as detailed as they need to be. Keep frequently loaded instructions concise. Put details used only in certain tasks in a reference and say when the agent should read it. A reference list or table may exceed the limits only when it can't be shortened or split by topic.
+- **Use short lists and paragraphs where they help readers.** Aim for up to five bullets in a list and four sentences in a paragraph. Let the explanation determine the space it needs, and group longer material by topic.
+- **Keep frequently loaded agent instructions concise.** Put details used only in certain tasks in a reference and say when the agent should read it.
 - **One topic per file, section, or bullet.** Use the largest unit that fits the topic, and don't mix topics inside a unit.
-- **When describing finished changes, use numbered `###` sections for 3 or more changes when at least one needs a code block, a schema, or more than 2 sentences.** Title each with what changed, order them by what a reviewer should read first, and number them so reviewers can cite one. Each section must make sense on its own given the summary. Diff size alone doesn't justify sections. Otherwise use a flat list of 5 bullets or fewer. The 5-item limit applies to sections too.
-- **An MR/PR section may carry one clause naming what the change replaces.** Don't narrate before and after beyond that.
+- **When describing finished changes, use numbered `###` sections for three or more changes when at least one needs a code block, a schema, or more than two sentences.** Title each with what changed and order them by what a reviewer should read first. Each section must make sense on its own given the summary. For simpler changes, use a list.
 - **Describe the resulting behavior in pull requests.** Link relevant specifications or issues, report verification commands and identify checks left unrun.
 
 ## Editorial compression
 Apply this pass to the content, not just its wording. Do it after drafting and before polishing the tone.
 
 - **Start with the reader's need.** Identify what the intended reader needs to know or do. Omit related facts that don't help them understand, decide or act.
-- **Delete before rewriting.** Remove sentences, paragraphs and sections that repeat earlier information, spell out obvious implications or explain why a clear statement is important.
+- **Delete before rewriting.** Remove sentences, paragraphs and sections that repeat earlier information or explain why a point matters when the reader already has that information.
 - **Keep one explanation per idea.** Combine adjacent passages that make the same point. Don't add an introduction, a summary or a separate heading unless it helps the reader navigate genuinely distinct information.
-- **Preserve essential precision.** Never cut a requirement, invariant, condition, failure rule or edge case if doing so would change how the system is understood, built, tested or operated. Move exhaustive detail to a reference section when it interrupts the main explanation.
+- **Preserve the explanation and its precision.** Check the draft against [Reader context](#reader-context) before cutting. Keep every requirement, invariant, condition, failure rule or edge case that changes how the system is understood, built, tested or operated. Move exhaustive detail to a reference section when the main explanation stands on its own.
 - **Judge density, not a word-count target.** A short, incomplete document is not better than a longer, useful one. Make every remaining sentence earn its place.
 
 ### Never cut
-These survive every compression pass and length limit when the message has them.
+Keep these details through every compression pass when the message includes them.
 
 - **The ask, its deadline and any blocker.** Say what you need, by when, and who holds what you're waiting on.
 - **Caveats and bad news.** Keep any caveat that would change the reader's decision. Put bad news early, in plain words.
 - **Cost, risk and anything irreversible.**
 - **Credit and apology.** Credit whoever did the work by name. When an apology is owed, give it in one line with no defense attached.
-- **What the reader asked to see in full.** That request outranks the length limits.
+- **What the reader asked to see in full.**
 
 ## Chat replies
 - **Check every reply before sending.** Apply the writing rules to progress updates, explanations, clarifying questions and final answers, including short operational replies. Revise any violations before sending.

@@ -20,7 +20,7 @@ claude plugin install engineering-writing@engineering-writing
 
 From a local clone, use `claude plugin marketplace add .` in place of the first command. Start a new session and ask for a skill by name, or run `/engineering-writing:engineering-writing` or `/engineering-writing:architectural-reduction-review`.
 
-The plugin also tells every Claude Code session to read `WRITING.md` before its first reply, through a session-start hook that fires at the start and again after each compaction. The hook prints one instruction, not the guide, because Claude Code truncates injected hook output at about 10,000 characters and the guide is 12.7 KB. The guide itself says when to reread it, and the skill reads it only when it isn't already in context.
+The plugin also tells every Claude Code session to read `WRITING.md` before its first reply, through a session-start hook that fires at the start and again after each compaction. The hook prints a reading instruction because the full guide exceeds Claude Code's limit for injected hook output. The guide itself says when to reread it, and the skill reads it only when it isn't already in context.
 
 ### Install as a Codex plugin
 
@@ -42,6 +42,8 @@ Matt Pocock's public skills cover [working with pull requests](https://github.co
 ## Maintain the plugin
 
 Edit the writing rules in `skills/engineering-writing/WRITING.md` and its linked references. Edit the design review procedure in `skills/architectural-reduction-review/SKILL.md`. After changing a skill, validate it and check that its links resolve from the skill folder. After changing how the plugin is packaged, test that a fresh installation discovers both skills.
+
+Bump the version in `plugin.json` and `.claude-plugin/plugin.json` in the same change whenever you edit the plugin, including changes to bundled writing guidance. Give both manifests the same new version and verify it before committing and pushing.
 
 ## Support and license
 
