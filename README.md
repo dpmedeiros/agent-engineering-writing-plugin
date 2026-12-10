@@ -8,29 +8,27 @@ Architectural reduction review is now part of [Design Walkthrough](https://githu
 
 For any application that supports Agent Skills, copy the full `skills/engineering-writing/` folder into that application's skills directory. Ask for the skill by name using the application's usual method.
 
+For Codex and Claude Code, install the plugin from the shared marketplace. If you installed it from this repository's old marketplace, remove that copy before installing from the shared catalog. [Agent Plugin Marketplace](https://github.com/dpmedeiros/agent-plugin-marketplace)
+
 ### Install as a Claude Code plugin
 
-Register this repository as a marketplace and install the plugin.
-
 ```sh
-claude plugin marketplace add dpmedeiros/agent-engineering-writing-plugin
-claude plugin install engineering-writing@engineering-writing
+claude plugin marketplace add dpmedeiros/agent-plugin-marketplace
+claude plugin install engineering-writing@agent-plugin-marketplace
 ```
 
-From a local clone, use `claude plugin marketplace add .` in place of the first command. Start a new session and run `/engineering-writing:engineering-writing`.
+Start a new session and run `/engineering-writing:engineering-writing`.
 
 The plugin also tells every Claude Code session to read `WRITING.md` before its first reply, through a session-start hook that fires at the start and again after each compaction. The hook prints a reading instruction because the full guide exceeds Claude Code's limit for injected hook output. The guide itself says when to reread it, and the skill reads it only when it isn't already in context.
 
 ### Install as a Codex plugin
 
-Register this repository as a marketplace and install the plugin.
-
 ```sh
-codex plugin marketplace add dpmedeiros/agent-engineering-writing-plugin --ref main
-codex plugin add engineering-writing@engineering-writing
+codex plugin marketplace add dpmedeiros/agent-plugin-marketplace --ref main
+codex plugin add engineering-writing@agent-plugin-marketplace
 ```
 
-From a local clone, use `codex plugin marketplace add .` in place of the first command. On a desktop client that supports repository marketplaces, add `dpmedeiros/agent-engineering-writing-plugin` in the Plugins directory and install **Engineering writing**. [OpenAI plugin packaging guide](https://developers.openai.com/plugins/build/plugins)
+On a desktop client that supports repository marketplaces, add `dpmedeiros/agent-plugin-marketplace` in the Plugins directory and install **Engineering writing**. [OpenAI plugin packaging guide](https://developers.openai.com/plugins/build/plugins)
 
 Start a new chat and select the Engineering writing skill. In Codex, you can also use `$engineering-writing:engineering-writing`.
 
