@@ -1,7 +1,7 @@
 {
   "name": "engineering-writing",
-  "version": "0.4.3",
-  "description": "Guidance for engineering communication and architectural reduction review.",
+  "version": "0.5.0",
+  "description": "Guidance for drafting and revising engineering communication.",
   "author": {
     "name": "Daniel Medeiros"
   },

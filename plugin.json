@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "engineering-writing",
-  "version": "0.4.3",
-  "description": "Guidance for engineering communication and architectural reduction review.",
+  "version": "0.5.0",
+  "description": "Guidance for drafting and revising engineering communication.",
   "author": {
     "name": "Daniel Medeiros"
   },
@@ -14,7 +14,7 @@
       "interface": {
         "displayName": "Engineering writing",
         "shortDescription": "Clear writing for engineers",
-        "longDescription": "Draft and revise technical documentation, explanations, PR descriptions, review comments, and engineering updates. Give readers context, explain causal steps, and keep claims grounded in evidence. Adapt the defaults to your audience, voice, templates, and project conventions. Run an architectural reduction review to find the smallest design that meets current requirements and trace what can be removed when a proposal is rejected. Research, code validation, and sending or publishing remain part of the surrounding workflow.",
+        "longDescription": "Draft and revise technical documentation, explanations, PR descriptions, review comments, and engineering updates. Give readers context, explain causal steps, and keep claims grounded in evidence. Adapt the defaults to your audience, voice, templates, and project conventions. Research, code validation, and sending or publishing remain part of the surrounding workflow.",
         "developerName": "Daniel Medeiros",
         "category": "Productivity",
         "websiteURL": "https://github.com/dpmedeiros/agent-engineering-writing-plugin",
@@ -23,7 +23,7 @@
         "termsOfServiceURL": "https://github.com/dpmedeiros/agent-engineering-writing-plugin/blob/main/TERMS.md",
         "logo": "./assets/icon.png",
         "composerIcon": "./assets/icon.png",
-        "capabilities": ["Draft engineering prose", "Revise technical explanations", "Run architectural reduction reviews"],
+        "capabilities": ["Draft engineering prose", "Revise technical explanations"],
         "defaultPrompt": [
           "Revise this technical explanation for an engineer new to the project.",
           "Draft a PR description from these changes and validation results.",
@@ -40,7 +40,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "The writing guide now requires complete sentences, definitions on first use, and self-contained explanations. When a reply opens with a conclusion, the next sentence begins explaining how the evidence supports it."
+        "release_notes": "Architectural reduction review has moved to the Design Walkthrough plugin. Use the Design Walkthrough package to run that skill."
       }
     }
   }
