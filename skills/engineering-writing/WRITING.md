@@ -41,7 +41,7 @@ Apply this pass to the content, not just its wording. Do it after drafting and b
 
 - **Start with the reader's need.** Identify what the intended reader needs to know or do. Omit related facts that don't help them understand, decide or act.
 - **Delete before rewriting.** Remove sentences, paragraphs and sections that repeat earlier information or explain why a point matters when the reader already has that information.
-- **Keep one explanation per idea.** Combine adjacent passages that make the same point. Don't add an introduction, a summary or a separate heading unless it helps the reader navigate genuinely distinct information.
+- **Keep one explanation per idea.** Combine adjacent passages that make the same point. Don't add an introduction, a summary or a separate heading unless it helps the reader navigate genuinely distinct information. The opening and closing lines of [Message layout](#message-layout) meet that test.
 - **Preserve the explanation and its precision.** Check the draft against [Reader context](#reader-context) before cutting. Keep every requirement, invariant, condition, failure rule or edge case that changes how the system is understood, built, tested or operated. Move exhaustive detail to a reference section when the main explanation stands on its own.
 - **Judge density, not a word-count target.** A short, incomplete document is not better than a longer, useful one. Make every remaining sentence earn its place.
 
@@ -54,9 +54,16 @@ Keep these details through every compression pass when the message includes them
 - **Credit and apology.** Credit whoever did the work by name. When an apology is owed, give it in one line with no defense attached.
 - **What the reader asked to see in full.**
 
+## Message layout
+Use this layout for chat replies, review comments, issue replies and work messages that explain three or more connected points. Write a smaller message as a few plain sentences or a short list. Documents and MR or PR descriptions follow [Technical documentation](#technical-documentation).
+
+- **Open with the situation.** In one or two plain sentences, state the question, problem or request the message answers. When the reader must act, put the ask here too.
+- **Give each point a bold label.** Start each paragraph with a short bold label that names its point, such as "**Why the evals failed.**", followed by two to four sentences. Order the points so each builds on the one before, usually cause, then consequence, then fix. Use a nested list inside a point only for items that form a real list.
+- **Close with an "In short:" line.** In one or two sentences, give the conclusion, decision or next step. Don't restate each point.
+
 ## Chat replies
 - **Check every reply before sending.** Apply the writing rules to progress updates, explanations, clarifying questions and final answers, including short operational replies. Revise any violations before sending.
-- **Skip stock openers and closers.** No "Great question" or similar praise, no closing offers ("Let me know if…"), and no recap of what the reply just said.
+- **Skip stock openers and closers.** No "Great question" or similar praise, no closing offers ("Let me know if…"), and no recap of what the reply just said. The "In short:" line from [Message layout](#message-layout) is the one allowed closer.
 
 ## Technical documentation
 

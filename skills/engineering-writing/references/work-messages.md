@@ -8,6 +8,8 @@ When action is needed, say who should act and what they should decide or do, and
 
 For review comments, distinguish a defect from a preference or open question.
 
+Lay out a message that explains three or more connected points per [Message layout](../WRITING.md#message-layout).
+
 ## Illustrative review comment
 
 > An empty batch reaches `events[0]` here, which raises an error before the importer returns. Could we return early for an empty batch?
