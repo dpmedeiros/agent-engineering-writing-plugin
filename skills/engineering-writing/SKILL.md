@@ -25,9 +25,10 @@ Read the reference that fits the deliverable. For a mixed task, read each releva
 | Summary of changes or finished work                         | [Change summaries](references/change-summaries.md)                     |
 | Review comment, issue discussion, or work message           | [Work messages](references/work-messages.md)                           |
 | Code review report, or a relay of another review's findings | [Code review reports](references/work-messages.md#code-review-reports) |
+| Investor briefing or product narrative                      | [Product stories](references/product-stories.md)                       |
 
 ## Revise and deliver
 
-Check the draft against the applicable sections of [WRITING.md](WRITING.md) and the selected reference. Follow [Humanizing pass](WRITING.md#humanizing-pass) for expansive written drafts and [Chat replies](WRITING.md#chat-replies) for replies in the current chat.
+Unless you run on Claude Opus, Fable or Mythos, check the draft against the applicable sections of [WRITING.md](WRITING.md) and the selected reference. Follow [Humanizing pass](references/documentation.md#humanizing-pass) for expansive written drafts and [Chat replies](WRITING.md#chat-replies) for replies in the current chat.
 
 Return the requested writing. Scale accompanying notes to the task; ordinary rewrites can stand on their own.
