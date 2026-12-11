@@ -1,6 +1,6 @@
 ---
 name: engineering-writing
-description: Use when drafting, editing, or explaining engineering communication, including technical documentation, PR or MR descriptions, commit bodies, review comments, issue discussions, work messages, and chat replies.
+description: Use when drafting, editing, or explaining engineering communication, including technical documentation, PR or MR descriptions, commit bodies, review comments, code review reports and relayed review findings, issue discussions, work messages, and chat replies.
 ---
 
 # Engineering writing
@@ -19,11 +19,12 @@ Adapt the writing to the user's voice, requested format, and repository conventi
 
 Read the reference that fits the deliverable. For a mixed task, read each relevant reference:
 
-| Deliverable | Reference |
-| --- | --- |
-| Documentation or technical explanation | [Documentation](references/documentation.md) |
-| Summary of changes or finished work | [Change summaries](references/change-summaries.md) |
-| Review comment, issue discussion, or work message | [Work messages](references/work-messages.md) |
+| Deliverable                                                 | Reference                                                              |
+|-------------------------------------------------------------|------------------------------------------------------------------------|
+| Documentation or technical explanation                      | [Documentation](references/documentation.md)                           |
+| Summary of changes or finished work                         | [Change summaries](references/change-summaries.md)                     |
+| Review comment, issue discussion, or work message           | [Work messages](references/work-messages.md)                           |
+| Code review report, or a relay of another review's findings | [Code review reports](references/work-messages.md#code-review-reports) |
 
 ## Revise and deliver
 
