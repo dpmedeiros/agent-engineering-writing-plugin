@@ -28,6 +28,12 @@ Applies when explaining a process, design or behavior.
 
 For procedures, describe each check precisely enough that the reader can recognize success before continuing.
 
+## Humanizing pass
+
+Run the [editorial compression](../WRITING.md#editorial-compression) pass first. Humanizing makes the remaining prose sound natural; it does not replace decisions about what belongs in the document.
+
+If a skill for making prose sound more natural is available, use it on the expansive draft before finalizing. When it isn't installed, apply the style rules in [WRITING.md](../WRITING.md) directly. For agent and skill definitions, keep the precision the instructions require: humanize tone and phrasing, but don't blur exact trigger conditions, parameter names, or specified behavior into vaguer prose.
+
 ## Illustrative explanation
 
 > A worker holds a **lease**, a stored claim on a job that expires at a recorded time. If the worker stops renewing it, the recovery scanner clears the expired claim. The job then becomes available for another worker to claim; the actual start time depends on when a worker next polls.

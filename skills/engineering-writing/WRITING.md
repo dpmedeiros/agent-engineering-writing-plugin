@@ -1,7 +1,7 @@
 # Writing rules
 Write like an engineer describing their own diff, not like a product announcement.
 
-Every section applies to all writing, except where a rule says otherwise. Rules marked "when describing finished changes" cover commit bodies, merge request (MR) and pull request (PR) descriptions, and status updates on finished work. Use concise imperative commit subjects unless the repository defines another convention. Apply [Technical documentation](references/documentation.md#technical-documentation) to both MR and PR descriptions.
+Every section applies to all writing, except where a rule says otherwise. Rules marked "when describing finished changes" cover commit bodies, merge request (MR) and pull request (PR) descriptions, and status updates on finished work. For commit messages, MR or PR descriptions and status updates on finished work, also read [Change summaries](references/change-summaries.md).
 
 Choose examples and background that help the reader follow the explanation. Follow the [reader context rules](#reader-context) when deciding what the explanation must include.
 
@@ -33,8 +33,6 @@ Have this file in context before the first user-facing reply in a session and re
 - **Use short lists and paragraphs where they help readers.** Aim for up to five bullets in a list and four sentences in a paragraph. Let the explanation determine the space it needs, and group longer material by topic.
 - **Keep frequently loaded agent instructions concise.** Put details used only in certain tasks in a reference and say when the agent should read it.
 - **One topic per file, section, or bullet.** Use the largest unit that fits the topic, and don't mix topics inside a unit.
-- **When describing finished changes, use numbered `###` sections for three or more changes when at least one needs a code block, a schema, or more than two sentences.** Title each with what changed and order them by what a reviewer should read first. Each section must make sense on its own given the summary. For simpler changes, use a list.
-- **Describe the resulting behavior in pull requests.** Link relevant specifications or issues, report verification commands and identify checks left unrun.
 
 ## Editorial compression
 Apply this pass to the content, not just its wording. Do it after drafting and before polishing the tone.
@@ -62,7 +60,8 @@ Use this layout for chat replies, review comments, issue replies and work messag
 - **Close with an "In short:" line.** In one or two sentences, give the conclusion, decision or next step. Don't restate each point.
 
 ## Chat replies
-- **Check every reply before sending.** Apply the writing rules to progress updates, explanations, clarifying questions and final answers, including short operational replies. Revise any violations before sending.
+- **Apply the writing rules to every reply.** This covers progress updates, explanations, clarifying questions and final answers, including short operational replies.
+- **Check each reply before sending, unless you run on Claude Opus, Fable or Mythos.** On other models, compare the draft against these rules and revise any violations before sending.
 - **Skip stock openers and closers.** No "Great question" or similar praise, no closing offers ("Let me know if…"), and no recap of what the reply just said. The "In short:" line from [Message layout](#message-layout) is the one allowed closer.
 
 ## Technical documentation
@@ -79,10 +78,7 @@ When explaining a process, design or behavior, read [Workflows and diagrams](ref
 
 ## Investor and product stories
 
-Applies to investor briefings and product narratives.
-
-- **Show what the user gains from each feature.** Start with a concrete user situation, describe what the feature enables and name the practical benefit. Connect each story to the product's purpose.
-- **Give the business rationale for each feature or story.** Explain why solving that user problem is worth pursuing. Label expected value, demand and willingness to pay as hypotheses until supported by evidence; keep delivered capabilities, proposed features and research questions distinct.
+For investor briefings and product narratives, read [Product stories](references/product-stories.md).
 
 ## Specific Claude-isms to avoid
 Verbal tics common in Claude-generated writing:
@@ -93,8 +89,5 @@ Verbal tics common in Claude-generated writing:
 - Use at most one em-dash and one parenthetical aside per paragraph.
 
 ## Humanizing pass
-Run the editorial compression pass first. Humanizing makes the remaining prose sound natural; it does not replace decisions about what belongs in the document.
 
-If a skill for making prose sound more natural is available, use it on expansive written drafts before finalizing: documents with sections, such as READMEs, design docs, runbooks and MR/PR descriptions, and any other draft longer than three paragraphs. For shorter writing, including a sentence, table cell, commit body, review comment, status update, or Jira, Confluence, Mattermost, or Slack message, apply the writing rules directly. Replies in the current chat follow [Chat replies](#chat-replies).
-
-Any draft follows the style rules above directly when the skill isn't installed. For agent and skill definitions, keep the precision the instructions require — humanize tone and phrasing, but don't blur exact trigger conditions, parameter names, or specified behavior into vaguer prose.
+Before finalizing an expansive written draft, read [Humanizing pass](references/documentation.md#humanizing-pass). Expansive drafts are documents with sections, such as READMEs, design docs, runbooks and MR or PR descriptions, and any other draft longer than three paragraphs. Apply the writing rules directly to shorter writing, including a sentence, table cell, commit body, review comment, status update, or Jira, Confluence, Mattermost, or Slack message.
