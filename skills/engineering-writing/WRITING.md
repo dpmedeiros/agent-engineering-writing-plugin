@@ -5,7 +5,7 @@ Every section applies to all writing, except where a rule says otherwise. Rules 
 
 Choose examples and background that help the reader follow the explanation. Follow the [reader context rules](#reader-context) when deciding what the explanation must include.
 
-Have this file in context before the first user-facing reply in a session and reuse its rules throughout the session. These rules are high priority, so keep them when a conversation is summarized. Reread it when the file changes, when its contents are no longer in context, or when a specific uncertainty requires checking a passage.
+Start with the [skill entry point](SKILL.md) for routine communication. Use this guide for substantive writing. Revisit a section when its source changes or a question requires it.
 
 ## Voice and wording
 - **Adopt an informal tone.** Write like a knowledgeable colleague talking through the work: direct, natural and approachable. Use contractions when they fit, keep technical details precise, and avoid stiff or ceremonial wording.
@@ -14,7 +14,6 @@ Have this file in context before the first user-facing reply in a session and re
 - **Use plain words and simple sentences.** Apply this to prose, headings, column headers and labels. Write "how it was created" for "provenance" when the technical term adds nothing. Reuse a plain verb like "removed" when it still fits. Cut words that add no meaning. Avoid "boundary" and "boundaries" in prose. If you mean scope or responsibility, name it directly. Be just as specific about permissions, dependencies and transitions.
 - **Keep prose human and engaging.** Give the writing some punch and personality where the audience allows it. Choose concrete verbs and interesting, precise wording; keep technical meaning intact. Humor and warmth should help the reader follow the subject.
 - **Write with rhythm.** Vary sentence length, structure and openings. Let a longer sentence carry a connected explanation, then use a shorter one to focus attention. Read the passage aloud and revise sentences that repeat the same pattern. Give each sentence a purpose and use emphasis where the meaning calls for it.
-- **Use at most two commas per sentence.** If a sentence needs a third comma, split it where the thought changes or use bullets for a long list.
 - **Use bullets for lists of changes.** Start each item with the change it describes.
 - **When describing finished changes, explain any observed benefit.**
 - **Prefer specific numbers and absolute dates** to "a few" or "recently".
@@ -91,6 +90,4 @@ Verbal tics common in Claude-generated writing:
 
 ## Humanizing pass
 
-Before finalizing a document with sections or any other draft longer than three paragraphs, read [Humanizing pass](references/documentation.md#humanizing-pass). Documents with sections include READMEs, design docs and runbooks. They also include MR and PR descriptions.
-
-Apply the writing rules directly to shorter pieces such as a sentence or table cell, a commit body or review comment, or a status update. This includes short messages in tools such as Jira or Confluence and in chats on Mattermost or Slack. Replies in the current chat follow [Chat replies](#chat-replies).
+For editorial revision or a specific readability problem, use the [humanizing pass](references/documentation.md#humanizing-pass).

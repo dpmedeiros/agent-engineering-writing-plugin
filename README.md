@@ -19,7 +19,7 @@ claude plugin install engineering-writing@agent-plugin-marketplace
 
 Start a new session and run `/engineering-writing:engineering-writing`.
 
-The plugin also tells every Claude Code session to read `WRITING.md` before its first reply, through a session-start hook that fires at the start and again after each compaction. The hook prints a reading instruction because the full guide exceeds Claude Code's limit for injected hook output. The guide itself says when to reread it, and the skill reads it only when it isn't already in context.
+The Claude Code session-start hook points to the short skill entry point. Short operational updates use its defaults. Substantive documents and reviews use the references for that deliverable. Codex uses the same entry point.
 
 ### Install as a Codex plugin
 

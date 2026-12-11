@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo \"Read ${CLAUDE_PLUGIN_ROOT}/skills/engineering-writing/WRITING.md in full before your first user-facing reply. Its opening paragraphs say when to read it again.\""
+            "command": "echo \"Use the short writing defaults in ${CLAUDE_PLUGIN_ROOT}/skills/engineering-writing/SKILL.md. Read the entry point if it is not already in context.\""
           }
         ]
       }

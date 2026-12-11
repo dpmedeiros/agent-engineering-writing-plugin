@@ -32,7 +32,7 @@ For procedures, describe each check precisely enough that the reader can recogni
 
 Run the [editorial compression](../WRITING.md#editorial-compression) pass first. Humanizing makes the remaining prose sound natural; it does not replace decisions about what belongs in the document.
 
-If a skill for making prose sound more natural is available, use it on the expansive draft before finalizing. When it isn't installed, apply the style rules in [WRITING.md](../WRITING.md) directly. When revising tone and phrasing in an agent or skill definition, preserve its exact trigger conditions, parameter names and specified behavior.
+If a skill for making prose sound more natural is available, use it on the passage that needs editorial revision. When it isn't installed, apply the style rules in [WRITING.md](../WRITING.md) directly. When revising tone and phrasing in an agent or skill definition, preserve its exact trigger conditions, parameter names and specified behavior.
 
 ## Illustrative explanation
 
