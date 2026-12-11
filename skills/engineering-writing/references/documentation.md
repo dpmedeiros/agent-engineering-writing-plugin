@@ -3,7 +3,7 @@
 Use [Reader context](../WRITING.md#reader-context) for explanations and terms. Apply the sections below for document structure, interface contracts and processes.
 
 ## Technical documentation
-Applies to anything with sections a reader can stop at early — READMEs, design/architecture docs, runbooks, skill/agent docs, reference guides.
+These rules apply to any document with sections a reader can stop at early. Examples include READMEs and runbooks, design and architecture documents, and guides for skills or agents. They also apply to reference guides.
 
 - **Orient the reader in the opening.** Give the reader the purpose and starting conditions as you begin the explanation. Follow the order in [Reader context](../WRITING.md#reader-context).
 - **Keep the main explanation easy to follow.** Apply [Voice and wording](../WRITING.md#voice-and-wording) and the example guidance in [Reader context](../WRITING.md#reader-context). Keep prerequisites, requirements and exceptions beside the claims they affect.
@@ -22,9 +22,9 @@ Keep one interface definition instead of repeating it in a table or another rend
 
 Applies when explaining a process, design or behavior.
 
-- **Describe each operation in order.** State the goal and prerequisites, then explain who performs each operation, what it reads or writes, and what it produces. Use [Reader context](../WRITING.md#reader-context) to show how each result leads to the next operation.
+- **Describe each operation in order.** State the goal and prerequisites. Then explain who performs each operation, what it reads or writes and what it produces. Use [Reader context](../WRITING.md#reader-context) to show how each result leads to the next operation.
 - **Name the kind of commit.** When discussing both databases and version control, distinguish database transaction commits from Git commits.
-- **Use diagrams freely when they clarify the subject.** Show workflows, ownership, dependencies, state changes or comparisons when a picture makes the relationship easier to follow. Define terms before the diagram and explain its relevant result or example afterward. Match the detail to the audience: technical diagrams can show concrete objects and which changes commit together; investor diagrams should show simple user journeys and benefits.
+- **Use diagrams freely when they clarify the subject.** A diagram can show a workflow, clarify ownership or trace dependencies. Use one for state changes or comparisons when a picture makes the relationship easier to follow. Define terms before the diagram and explain its relevant result or example afterward. Match the detail to the audience: technical diagrams can show concrete objects and which changes commit together; investor diagrams should show simple user journeys and benefits.
 
 For procedures, describe each check precisely enough that the reader can recognize success before continuing.
 
@@ -32,7 +32,7 @@ For procedures, describe each check precisely enough that the reader can recogni
 
 Run the [editorial compression](../WRITING.md#editorial-compression) pass first. Humanizing makes the remaining prose sound natural; it does not replace decisions about what belongs in the document.
 
-If a skill for making prose sound more natural is available, use it on the expansive draft before finalizing. When it isn't installed, apply the style rules in [WRITING.md](../WRITING.md) directly. For agent and skill definitions, keep the precision the instructions require: humanize tone and phrasing, but don't blur exact trigger conditions, parameter names, or specified behavior into vaguer prose.
+If a skill for making prose sound more natural is available, use it on the expansive draft before finalizing. When it isn't installed, apply the style rules in [WRITING.md](../WRITING.md) directly. When revising tone and phrasing in an agent or skill definition, preserve its exact trigger conditions, parameter names and specified behavior.
 
 ## Illustrative explanation
 

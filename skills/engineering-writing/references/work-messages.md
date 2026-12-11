@@ -22,7 +22,7 @@ Use this layout to write or relay the findings of a code review, including a rev
 - **Group findings into bold-labeled points.** Name each group after the problem it shows, such as "**The refresh path checks the wrong diff.**" Follow the label with one or two sentences that explain the cause or impact, then a bulleted list of findings. Order the groups by severity.
 - **Start each finding with its location.** Begin the bullet with `file:line`, then state the condition that exposes the defect and its consequence. Report the evidence behind it, such as a reproduction that was run.
 - **Give each fix its own bullet.** Start it with "**Fix:**". Mark a suggestion that isn't a defect with "**Preference:**" or "**Recommendation:**".
-- **Report the status of earlier comments as their own point.** When checking whether earlier review comments were addressed, list each comment with its status: done, partly done, done with gaps or declined. For a declined comment, give the author's reason and whether it holds.
+- **Report the status of earlier comments as their own point.** When checking earlier review comments, list each comment with its status. Mark it as done, partly done, done with gaps or declined. For a declined comment, give the author's reason and whether it holds.
 - **Keep required headings.** When the review procedure requires a section heading, keep it as written and lay out the section's content the same way.
 - **Close with the merge decision.** Write the "In short:" line as the findings that block merge and what to raise before further fixes.
 
