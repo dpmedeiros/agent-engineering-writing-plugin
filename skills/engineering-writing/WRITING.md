@@ -53,7 +53,7 @@ Keep these details through every compression pass when the message includes them
 - **What the reader asked to see in full.**
 
 ## Message layout
-Use this layout for chat replies, review comments, issue replies and work messages that explain three or more connected points. Write a smaller message as a few plain sentences or a short list. Documents and MR or PR descriptions follow [Technical documentation](#technical-documentation).
+Use this layout for chat replies, issue replies and work messages that explain three or more connected points. Write a smaller message as a few plain sentences or a short list. A single review comment follows [Review comments](references/work-messages.md#review-comments). Documents and MR or PR descriptions follow [Technical documentation](#technical-documentation).
 
 - **Open with the situation.** In one or two plain sentences, state the question, problem or request the message answers. When the reader must act, put the ask here too.
 - **Give each point a bold label.** Start each paragraph with a short bold label that names its point, such as "**Why the evals failed.**", followed by two to four sentences. Order the points so each builds on the one before. Usually start with the cause, follow with its consequence and end with the fix. Use a nested list inside a point only for items that form a real list.
