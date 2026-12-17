@@ -1,11 +1,13 @@
 ---
 name: engineering-writing
-description: Use when drafting, editing or explaining engineering communication. This includes technical documentation, PR or MR descriptions and commit bodies. Use it for review comments, code review reports and relayed review findings. It also covers issue discussions, work messages and chat replies.
+description: Use for all writing, including every chat reply, clarification, correction and handoff. Covers technical documentation, explanations, commit bodies, pull and merge requests, review comments and reports, relayed findings, issue discussions and work messages.
 ---
 
 # Engineering writing
 
 Lead with the result and explain it in the reader's terms. Distinguish checks you ran from evidence others supplied. Keep material risks, uncertainty and blockers visible. Use at most two commas per sentence. For a short operational reply these defaults suffice.
+
+When the user asks for clarification, expresses confusion, corrects an explanation or design, or requests a handoff, follow [Clarifications and handoffs](references/clarification.md).
 
 For substantive writing, use the applicable sections of the [writing guide](WRITING.md) and the reference for the deliverable. Reuse material already in context. Follow the user's requested format and preserve technical meaning, identifiers and quotations.
 

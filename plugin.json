@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "engineering-writing",
-  "version": "0.5.8",
+  "version": "0.5.9",
   "description": "Guidance for drafting and revising engineering communication.",
   "author": {
     "name": "Daniel Medeiros"
@@ -40,7 +40,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Architectural reduction review has moved to the Design Walkthrough plugin. Use the Design Walkthrough package to run that skill."
+        "release_notes": "The skill now covers clarifications, corrections and handoffs. It follows the active walkthrough's document checkpoints."
       }
     }
   }
