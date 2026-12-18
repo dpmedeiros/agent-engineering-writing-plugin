@@ -34,6 +34,16 @@ On a desktop client that supports repository marketplaces, add `dpmedeiros/agent
 
 Start a new chat and select the Engineering writing skill. In Codex, you can also use `$engineering-writing:engineering-writing`.
 
+## Example prompts
+
+**Rewrite a setup guide**
+
+> Use Engineering Writing to revise `docs/setup.md` for someone joining the project. Put the first successful setup ahead of optional settings. Preserve the commands and links.
+
+**Draft a pull request description**
+
+> Draft a pull request description from the current diff and test results. Explain what changed for users, what we verified and what still needs checking.
+
 ## Further reading
 
 Matt Pocock's public skills cover [working with pull requests](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md), [writing instructions for agents](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md) and [working through design decisions](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md). They are optional resources under the [upstream MIT license](https://github.com/mattpocock/skills/blob/main/LICENSE).
