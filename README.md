@@ -19,7 +19,7 @@ claude plugin install engineering-writing@agent-plugin-marketplace
 
 Start a new session and run `/engineering-writing:engineering-writing`.
 
-The Claude Code session-start hook points to the short skill entry point. Short operational updates use its defaults. Substantive documents and reviews use the references for that deliverable. Codex uses the same entry point.
+The session-start hook points to the short skill entry point. Claude Code loads it from `hooks/hooks.json`, and the portable manifest declares the same file for Codex. Short operational updates use its defaults. Substantive documents and reviews use the references for that deliverable.
 
 ### Install as a Codex plugin
 
