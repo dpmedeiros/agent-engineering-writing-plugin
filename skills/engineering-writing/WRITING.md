@@ -20,14 +20,14 @@ Start with the [skill entry point](SKILL.md) for routine communication. Use this
 
 ## Honesty
 - **Report exactly what happened.** If a check compiled the tests, say it compiled them. Keep separate steps distinct, and state limitations that affect the result, including failures that occur most of the time.
-- **Label the basis and status of claims.** Distinguish observed facts, documented behavior, inference and uncertainty. Keep implemented behavior separate from proposed work. Label application programming interfaces (APIs) as implemented or proposed, and mark illustrative examples and pseudocode so readers cannot mistake them for delivered interfaces.
+- **Label the basis and status of claims.** Distinguish observed facts, documented behavior, inference and uncertainty. Keep implemented behavior separate from proposed work. Label application programming interfaces (APIs) as implemented or proposed. Mark pseudocode explicitly and follow [Reader context](#reader-context) when using examples.
 
 ## Reader context
-- **Make each explanation self-contained.** State the problem or question, the starting conditions and the context a reader needs to follow the explanation without access to the conversation that produced it. Explain how and why an approach works or where and why it fails.
+- **Start with a problem or task the reader recognizes.** Explain what the reader does, what happens next and which decisions are theirs. Give enough context to make the explanation stand on its own. Explain the reason behind the behavior and introduce technical terms when the reader needs them.
 - **Explain how the evidence supports the conclusion.** If the opening sentence states the conclusion, begin the supporting explanation in the very next sentence. State the facts and assumptions the conclusion depends on, then walk through every intermediate step in order and explain how it leads to the next. When the explanation comes first, end with the recommendation or fix.
 - **Document why the current design works the way it does.** Include the reasons for decisions that affect how the system is used, implemented or reviewed. State requirements directly as system rules. Keep stakeholder attribution and change history in the relevant approval or decision records.
 - **Name the operation and its governing condition.** Explain what someone does or what the system allows. Preserve the actor, scope, prerequisites and consequence. Bold specialized terms at their first definition and keep identifiers in code formatting. Keep glossaries, record dictionaries and formal type declarations as lookup references.
-- **Use concrete examples when they help explain an unfamiliar concept or causal relationship.** Include quantities and units when they clarify the result.
+- **Use examples when they clarify a choice, behavior or consequence.** Prefer an experience the reader already knows. Identify a hypothetical before giving its details. Label simulated results and say what any actual observation or test established.
 
 ## Length and structure
 - **Use short lists and paragraphs where they help readers.** Aim for up to five bullets in a list and four sentences in a paragraph. Let the explanation determine the space it needs, and group longer material by topic.
