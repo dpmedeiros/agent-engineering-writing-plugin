@@ -2,6 +2,8 @@
 
 Draft and revise documentation, change summaries, review comments and work messages for the intended reader. [Writing guide](skills/engineering-writing/WRITING.md)
 
+We strongly recommend the shared guide for reporting what was tested and making unresolved risks clear to the next reviewer. [Engineering workflows guide](https://github.com/dpmedeiros/agent-plugin-marketplace/blob/main/docs/engineering-workflows.md)
+
 Architectural reduction review is now part of [Design Walkthrough](https://github.com/dpmedeiros/agent-design-walkthrough-plugin).
 
 ## Install the skills
