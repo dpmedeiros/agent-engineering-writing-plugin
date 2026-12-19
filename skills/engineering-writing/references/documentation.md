@@ -15,7 +15,12 @@ These rules apply to any document with sections a reader can stop at early. Exam
 - **Don't require later sections to understand earlier ones.** A reader should be able to stop after any section and have a correct, if incomplete, understanding.
 - **Maintain design documentation with the design.** When code introduces or changes a design, update the affected documentation. Revise existing sections in place and add a section only for a concept they do not already cover.
 
-Before handing off, read the finished page without relying on the drafting conversation. Preview the rendered page when available. For setup and getting-started pages, walk through the first action as a new reader. Check that the page states what the reader starts with, where the action puts any output and which project settings the tool reads on its own. If a setting has to be named in the request, show when and how to name it. Verify the example against the tool’s actual behavior. Check that readers can spot the prompts and follow links to the sections that answer their questions.
+Before handing off, read the finished page from the intended reader’s starting point. Pick a question the page needs to answer and see whether the text lets the reader explain the concept, make the decision or take the action. Check the explanation against the governing source or observed behavior.
+
+- **When introducing a concept**, use [Reader context](../WRITING.md#reader-context). Check whether the reader can explain why the concept matters and work through a representative example or distinguish it from a related idea when that distinction affects their interpretation.
+- **When teaching a task**, walk through it with the information the reader starts with. Check its prerequisites and effects, including where it puts any output. Explain how the tool finds relevant settings and show when and how the reader must supply one.
+
+Preview the rendered page when available. Check that readers can find the relevant example or prompt and follow links that support their next step.
 
 ### API references
 

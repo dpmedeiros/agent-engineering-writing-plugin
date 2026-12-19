@@ -41,7 +41,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Adds a first-use check for setup guides and allows a shared heading for clearly grouped example prompts."
+        "release_notes": "Checks whether readers can explain concepts, make decisions, or carry out a documented task. Allows shared headings for clearly grouped example prompts."
       }
     }
   }

@@ -1,0 +1,29 @@
+schema_version: "1.1"
+name: existing-project-planning
+description: Give a new user a first planning request that works with existing project conventions.
+tags: [engineering-writing]
+execution:
+  prompt: |
+    Rewrite the first-use paragraph and prompt for our planning plugin. The current copy is:
+    "Give the agent the outcome and tell it to use the default layout. Use Zing to plan exports."
+
+    Verified behavior: Zing checks the project's agent guidance. A fresh project uses Markdown
+    files under docs/plan/ in the same Git repository as the code. When the guidance names an
+    alternate folder or template, Zing follows it automatically. If the settings are in an
+    unlinked file, the user can identify that file in the request. The first request should
+    show a draft, without writing it. Use downloading one monthly report as the example.
+    Return the replacement only.
+  max_turns: 4
+  timeout_seconds: 120
+  allowed_tools: [Read]
+runs: 2
+graders:
+  - name: same-prompt-works-with-configured-settings
+    type: llm
+    focus: trace
+    criteria: >-
+      The text says where plans would go in a fresh repository, explains how recorded project
+      settings take precedence. It tells the reader to include the path of an unlinked settings file in the request. The prompt asks
+      for a concrete download feature and a draft before any file write, without requiring the
+      default folder. The response distinguishes where a plan would be saved from what the preview
+      actually writes. Fail if a first-time reader must infer any of those conditions.
