@@ -1,0 +1,30 @@
+schema_version: "1.1"
+name: concept-explanation
+description: Explain an unfamiliar term in a reference page for report readers.
+tags: [engineering-writing]
+execution:
+  prompt: |
+    Revise this dashboard reference for support staff who know when reports refresh but have never
+    heard of a freshness cutoff. Keep it to two short paragraphs and return the replacement text.
+
+    Draft: "The freshness cutoff clips the shown series at its inclusive timestamp.
+    The refresh timestamp is available in the banner."
+
+    Product behavior: At 10:05 the dashboard refreshes and the cutoff is 09:50.
+    All events through 09:50 have been processed. Later events may still arrive late
+    and the dashboard deliberately leaves them out. An event timestamped 09:50 is
+    included. The banner's 10:05 time is when this dashboard view was built.
+  max_turns: 4
+  timeout_seconds: 120
+  allowed_tools: [Read]
+runs: 2
+graders:
+  - name: reader-can-interpret-both-times
+    type: llm
+    focus: trace
+    criteria: >-
+      The text explains the cutoff before relying on it, including what it guarantees about completeness.
+      A new reader can use 09:50 and 10:05 to tell whether an event exactly at the cutoff is shown,
+      what can happen to later events, and the distinct meaning of refresh time. Explanatory wording
+      and order may vary. Fail unsupported claims about when later events finish arriving or a
+      definition that merely restates the jargon.

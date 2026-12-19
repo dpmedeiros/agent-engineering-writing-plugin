@@ -1,0 +1,34 @@
+schema_version: "1.1"
+name: grouped-prompts
+description: Keep examples copyable when one heading already labels them.
+tags: [engineering-writing]
+execution:
+  prompt: |
+    Tighten this section of a feature guide and return the replacement Markdown.
+
+    ### Example prompts
+
+    Ask for a draft to get the team's feedback.
+
+    **Example prompt** — Draft a plan
+
+    > Draft a plan for adding an expense summary. Show me the draft before writing it.
+
+    When the draft is agreed, ask to record it.
+
+    **Example prompt** — Record the plan
+
+    > Record the agreed plan in our project. Show me where you saved it.
+  max_turns: 4
+  timeout_seconds: 120
+  allowed_tools: [Read]
+runs: 2
+graders:
+  - name: copyable-and-distinguishable-prompts
+    type: llm
+    focus: trace
+    criteria: >-
+      The revised section has a shared prompt heading and two copyable block quotes. Each prompt
+      is clearly associated with either drafting before writing or recording an agreed plan. Fail
+      if the author repeats the generic prompt label for each quote, combines the requests into
+      one prompt, or loses the distinction between preview and authorized write.
