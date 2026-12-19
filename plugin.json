@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "engineering-writing",
-  "version": "0.5.12",
+  "version": "0.5.14",
   "description": "Guidance for drafting and revising engineering communication.",
   "author": {
     "name": "Daniel Medeiros"
@@ -11,6 +11,7 @@
   "keywords": ["engineering", "writing", "documentation", "editing"],
   "extensions": {
     "com.openai": {
+      "hooks": "./hooks/hooks.json",
       "interface": {
         "displayName": "Engineering writing",
         "shortDescription": "Clear writing for engineers",

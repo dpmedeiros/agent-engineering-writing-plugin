@@ -21,7 +21,7 @@ claude plugin install engineering-writing@agent-plugin-marketplace
 
 Start a new session and run `/engineering-writing:engineering-writing`.
 
-The Claude Code session-start hook points to the short skill entry point. Short operational updates use its defaults. Substantive documents and reviews use the references for that deliverable. Codex uses the same entry point.
+The session-start hook points to the short skill entry point. Claude Code loads it from `hooks/hooks.json`, and the portable manifest declares the same file for Codex. Short operational updates use its defaults. Substantive documents and reviews use the references for that deliverable.
 
 ### Install as a Codex plugin
 
@@ -36,13 +36,21 @@ Start a new chat and select the Engineering writing skill. In Codex, you can als
 
 ## Example prompts
 
-**Rewrite a setup guide**
+### Rewrite a setup guide
 
 > Use Engineering Writing to revise `docs/setup.md` for someone joining the project. Put the first successful setup ahead of optional settings. Preserve the commands and links.
 
-**Draft a pull request description**
+### Draft a pull request description
 
 > Draft a pull request description from the current diff and test results. Explain what changed for users, what we verified and what still needs checking.
+
+### Write a review comment
+
+Give Engineering Writing the finding and the evidence behind it. Ask for a comment that tells the author which input triggers the problem and what happens when it does.
+
+> Use Engineering Writing to revise this review comment. Explain how an empty batch reaches `events[0]` and what error the caller sees. Include a concrete way to reproduce it.
+
+[Writing review comments](skills/engineering-writing/references/work-messages.md#review-comments)
 
 ## Further reading
 
