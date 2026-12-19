@@ -5,12 +5,17 @@ Use [Reader context](../WRITING.md#reader-context) for explanations and terms. A
 ## Technical documentation
 These rules apply to any document with sections a reader can stop at early. Examples include READMEs and runbooks, design and architecture documents, and guides for skills or agents. They also apply to reference guides.
 
-- **Orient the reader in the opening.** Give the reader the purpose and starting conditions as you begin the explanation. Follow the order in [Reader context](../WRITING.md#reader-context).
+- **Orient the reader in the opening.** Give the reader the purpose and starting conditions as you begin the explanation. For a tool or workflow, cover the problem it solves, when to use it and how to get started. Follow [Reader context](../WRITING.md#reader-context).
 - **Keep the main explanation easy to follow.** Apply [Voice and wording](../WRITING.md#voice-and-wording) and the example guidance in [Reader context](../WRITING.md#reader-context). Keep prerequisites, requirements and exceptions beside the claims they affect.
+- **Give parallel items their own lines.** Use bullets for practices or choices the reader needs to scan.
+- **Make prompts easy to spot and copy.** For each task a guide teaches, give a representative example when it helps the reader start. In Markdown, put a prompt the reader can send in its own block quote. Label it **Example prompt** outside the quote, with the task it demonstrates.
+- **Send readers to the promised section.** Honor the requested destination. In a getting-started guide, link to the relevant section of the user-facing documentation. Use its references for further detail.
 - **Order sections by how often a reader needs them.** Common path first; edge cases, advanced configuration, and rare failure modes later or in a linked reference.
 - **Put optional detail where readers can look it up.** Use subsections, appendices or reference files for full option lists, implementation internals and exhaustive edge cases when the main explanation stands on its own.
 - **Don't require later sections to understand earlier ones.** A reader should be able to stop after any section and have a correct, if incomplete, understanding.
 - **Maintain design documentation with the design.** When code introduces or changes a design, update the affected documentation. Revise existing sections in place and add a section only for a concept they do not already cover.
+
+Before handing off, read the finished page without relying on the drafting conversation. Preview the rendered page when available. Check that the reader can spot examples and prompts, take the first action and follow links to the sections that answer their questions.
 
 ### API references
 

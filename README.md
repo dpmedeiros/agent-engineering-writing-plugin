@@ -2,6 +2,8 @@
 
 Draft and revise documentation, change summaries, review comments and work messages for the intended reader. [Writing guide](skills/engineering-writing/WRITING.md)
 
+We strongly recommend the shared guide for reporting what was tested and making unresolved risks clear to the next reviewer. [Engineering workflows guide](https://github.com/dpmedeiros/agent-plugin-marketplace/blob/main/docs/engineering-workflows.md)
+
 Architectural reduction review is now part of [Design Walkthrough](https://github.com/dpmedeiros/agent-design-walkthrough-plugin).
 
 ## Install the skills
@@ -31,6 +33,24 @@ codex plugin add engineering-writing@agent-plugin-marketplace
 On a desktop client that supports repository marketplaces, add `dpmedeiros/agent-plugin-marketplace` in the Plugins directory and install **Engineering writing**. [OpenAI plugin packaging guide](https://developers.openai.com/plugins/build/plugins)
 
 Start a new chat and select the Engineering writing skill. In Codex, you can also use `$engineering-writing:engineering-writing`.
+
+## Example prompts
+
+### Rewrite a setup guide
+
+> Use Engineering Writing to revise `docs/setup.md` for someone joining the project. Put the first successful setup ahead of optional settings. Preserve the commands and links.
+
+### Draft a pull request description
+
+> Draft a pull request description from the current diff and test results. Explain what changed for users, what we verified and what still needs checking.
+
+### Write a review comment
+
+Give Engineering Writing the finding and the evidence behind it. Ask for a comment that tells the author which input triggers the problem and what happens when it does.
+
+> Use Engineering Writing to revise this review comment. Explain how an empty batch reaches `events[0]` and what error the caller sees. Include a concrete way to reproduce it.
+
+[Writing review comments](skills/engineering-writing/references/work-messages.md#review-comments)
 
 ## Further reading
 
