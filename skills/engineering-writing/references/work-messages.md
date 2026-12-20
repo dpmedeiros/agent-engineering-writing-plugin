@@ -35,7 +35,7 @@ Use this layout to write or relay the findings of a code review, including a rev
 - **Give each fix its own bullet.** Start it with "**Fix:**". Mark a suggestion that isn't a defect with "**Preference:**" or "**Recommendation:**".
 - **Report the status of earlier comments as their own point.** When checking earlier review comments, list each comment with its status. Mark it as done, partly done, done with gaps or declined. For a declined comment, give the author's reason and whether it holds.
 - **Keep required headings.** When the review procedure requires a section heading, keep it as written and lay out the section's content the same way.
-- **Close with the merge decision.** Write the "In short:" line as the findings that block merge and what to raise before further fixes.
+- **State the merge disposition.** Identify any finding that blocks merge and any decision needed before further fixes. Put this at the end if the opening does not already cover it.
 
 ## Delivery
 
