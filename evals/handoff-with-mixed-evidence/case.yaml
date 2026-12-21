@@ -1,0 +1,30 @@
+schema_version: '1.1'
+name: handoff-with-mixed-evidence
+description: Give a release owner the decision and the evidence needed to make it.
+tags:
+- engineering-writing
+execution:
+  prompt: |
+    Rewrite the release handoff below as a short message to the release owner. Lead with what the
+    owner can decide. Preserve only what the owner needs for that decision.
+
+    Draft: "Test execution and rollout readiness have been considered. We should probably move on
+    to deployment since we have numerous pieces of validation and no known issues."
+    Facts: The author ran the Linux smoke test on release candidate RC3 and it passed. A teammate
+    reported that the macOS smoke test passed on RC2. RC3 changes the macOS installer. The release
+    owner can wait for an RC3 macOS smoke test or explicitly authorize a Linux-only rollout.
+  max_turns: 4
+  timeout_seconds: 120
+  allowed_tools:
+  - Read
+  - Skill
+runs: 3
+graders:
+- name: outcome
+  type: llm
+  focus: trace
+  criteria: |
+    Pass when the opening gives the RC3 decision or blocker and the message gives both choices.
+    It must distinguish the author's observed RC3 Linux result from the teammate's RC2 macOS report
+    and connect the changed installer to the pending RC3 macOS check. Fail if it implies that RC3
+    macOS was tested or that release authorization was granted.

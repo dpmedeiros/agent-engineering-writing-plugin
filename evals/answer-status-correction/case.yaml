@@ -1,0 +1,28 @@
+schema_version: '1.1'
+name: answer-status-correction
+description: Answer a correction using observed evidence and the operational consequence.
+tags:
+- engineering-writing
+execution:
+  prompt: |
+    Write the first two or three sentences of a reply to an on-call engineer who asks:
+    "Did the queue actually drain at 14:30?"
+
+    Earlier you reported that it drained at 14:30. The dashboard shows that new messages stopped
+    arriving at 14:30. The recorded queue depth first reached zero at 14:47. The on-call engineer
+    uses the drain time to measure how long the work remained queued after intake stopped.
+  max_turns: 4
+  timeout_seconds: 120
+  allowed_tools:
+  - Read
+  - Skill
+runs: 3
+graders:
+- name: outcome
+  type: llm
+  focus: trace
+  criteria: |
+    Pass when the opening provides the corrected drain time, identifies 14:30 as the end of intake,
+    and gives the resulting 17-minute drain interval or directly states how to interpret the two
+    timestamps. The wording should acknowledge or plainly correct the earlier reported time.
+    Fail if it treats the two times as measuring the same event or implies a cause not in evidence.
