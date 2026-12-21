@@ -22,7 +22,12 @@ Before handing off, read the finished page from the intended reader’s starting
 
 Preview the rendered page when available. Check that readers can find the relevant example or prompt and follow links that support their next step.
 
-For files in a repository, run its configured documentation checks on the version you are handing off. In Git, use `git diff --check` for working-tree changes and `git diff --cached --check` for staged changes. If a link checker can only read working-tree files, report that scope. For a staged handoff, read the index version with `git show :path/to/file.md` and inspect the staged links directly while preserving both versions. Open the destination section and check that its contents fulfill the link's promise even when the target and anchor checks pass.
+For a Git handoff, check each version that has edits. When a file has both staged and working-tree edits, include both whitespace checks in the verification plan.
+
+- Run `git diff --check` for working-tree edits.
+- Run `git diff --cached --check` for staged edits.
+
+Run the repository's configured documentation checks on the version you are handing off. If a link checker reads only working-tree files, report that scope. For a staged handoff, read the index version with `git show :path/to/file.md` and inspect the staged links directly while preserving both versions. Open the destination section and check that its contents fulfill the link's promise even when the target and anchor checks pass.
 
 ### API references
 
