@@ -22,6 +22,8 @@ Before handing off, read the finished page from the intended reader’s starting
 
 Preview the rendered page when available. Check that readers can find the relevant example or prompt and follow links that support their next step.
 
+For files in a repository, run its configured documentation checks on the changed files. Use the results to verify link targets and anchors when the checker supports them. In Git, use `git diff --check` for working-tree changes and `git diff --cached --check` for staged changes. When the checks cannot establish whether a link takes readers to the promised section, open its destination and read that section.
+
 ### API references
 
 For each API reference, explain its purpose and bare contract in one or two short paragraphs stating what the operation does and who calls it. State **Input**, **Output** and **Side effects** explicitly, including "none" when applicable. These details may be comments beside a language-neutral interface definition or source comments beside the interface or trait.
