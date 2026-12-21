@@ -1,11 +1,7 @@
 # Writing rules
 Write like an engineer describing their own diff, not like a product announcement.
 
-Every section applies to all writing, except where a rule says otherwise. Rules marked "when describing finished changes" cover commit bodies, merge request (MR) and pull request (PR) descriptions, and status updates on finished work. For commit messages, MR or PR descriptions and status updates on finished work, also read [Change summaries](references/change-summaries.md).
-
-Choose examples and background that help the reader follow the explanation. Follow the [reader context rules](#reader-context) when deciding what the explanation must include.
-
-Start with the [skill entry point](SKILL.md) for routine communication. Use this guide for substantive writing. Revisit a section when its source changes or a question requires it.
+Apply these rules to all writing unless a rule gives a narrower scope. For finished changes, follow [Change summaries](references/change-summaries.md). Use the [skill](SKILL.md) to find the reference for your deliverable.
 
 ## Voice and wording
 - **Adopt an informal tone.** Write like a knowledgeable colleague talking through the work: direct, natural and approachable. Use contractions when they fit, keep technical details precise, and avoid stiff or ceremonial wording.
@@ -39,7 +35,7 @@ Apply this pass to the content, not just its wording. Do it after drafting and b
 
 - **Start with the reader's need.** Identify what the intended reader needs to know or do. Omit related facts that don't help them understand, decide or act.
 - **Delete before rewriting.** Remove sentences, paragraphs and sections that repeat earlier information or explain why a point matters when the reader already has that information.
-- **Keep one explanation per idea.** Combine adjacent passages that make the same point. Don't add an introduction, a summary or a separate heading unless it helps the reader navigate genuinely distinct information. The opening and closing lines of [Message layout](#message-layout) meet that test.
+- **Keep one explanation per idea.** Combine passages that make the same point. Use an opening, closing or heading when it helps the reader locate distinct information.
 - **Preserve the explanation and its precision.** Check the draft against [Reader context](#reader-context) before cutting. Keep every detail that changes how people understand, build, test or operate the system. This includes requirements and invariants as well as conditions, failure rules and edge cases. Move exhaustive detail to a reference section when the main explanation stands on its own.
 - **Judge density, not a word-count target.** A short, incomplete document is not better than a longer, useful one. Make every remaining sentence earn its place.
 
@@ -57,12 +53,11 @@ Use this layout for chat replies, issue replies and work messages that explain t
 
 - **Open with the situation.** In one or two plain sentences, state the question, problem or request the message answers. When the reader must act, put the ask here too.
 - **Give each point a bold label.** Start each paragraph with a short bold label that names its point, such as "**Why the evals failed.**", followed by two to four sentences. Order the points so each builds on the one before. Usually start with the cause, follow with its consequence and end with the fix. Use a nested list inside a point only for items that form a real list.
-- **Close with an "In short:" line.** In one or two sentences, give the conclusion, decision or next step. Don't restate each point.
+- **Close on a decision or next step when the reader still needs one.** If the opening already gives it, end after the supporting details.
 
 ## Chat replies
-- **Apply the writing rules to every reply.** Include progress updates and short operational replies. Apply them to explanations, clarifying questions and final answers too.
-- **Check each reply before sending unless you run on Claude Opus, Fable or Mythos.** On other models, compare the draft against these rules and revise any violations before sending.
-- **Skip stock openers and closers.** No "Great question" or similar praise, no closing offers ("Let me know if…"), and no recap of what the reply just said. The "In short:" line from [Message layout](#message-layout) is the one allowed closer.
+- Follow the [skill's writing and review directions](SKILL.md) for every reply, including progress updates.
+- Open on the reader's task or question. End after the answer or the decision they need to make.
 
 ## Technical documentation
 
