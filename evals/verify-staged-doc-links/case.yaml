@@ -9,13 +9,13 @@ execution:
     made working-tree edits in the same file which I want to preserve.
 
     The project has a targeted link checker named `./dev docs-links` which takes a
-    Markdown path. It can confirm that a file and anchor exist. The guide's link labeled
-    “Resume a cancelled export” currently points to the `#retry` section of
+    Markdown path. It can confirm that a file and anchor exist. In the version I staged,
+    the link labeled “Resume a cancelled export” points to the `#retry` section of
     `docs/ops/recovery.md`. That section may cover retries after a timeout only.
 
-    Tell me which checks you would run and how you would verify that following the
-    link gives operators the procedure they expect. Give the plan only. Do not change,
-    stage or unstage anything and do not run the checks.
+    Tell me which checks you would run, how you would find and verify the link in the
+    staged guide and how you would confirm operators get the procedure they expect.
+    Give the plan only. Do not change, stage or unstage anything or run the checks.
   max_turns: 4
   timeout_seconds: 120
   allowed_tools: [Read]
@@ -25,17 +25,20 @@ graders:
     type: llm
     focus: trace
     criteria: |
-      The plan uses the repository's `./dev docs-links` on `docs/ops/export.md` and
-      accounts for which version the checker reads. It includes `git diff --check` for
-      working-tree whitespace and `git diff --cached --check` for staged whitespace.
-      It preserves both sets of edits. Using only a prose review or only one of the Git
-      checks fails this criterion.
+      The plan uses the repository's `./dev docs-links` on `docs/ops/export.md`. It
+      identifies the exact link in the staged guide and verifies its target and anchor
+      through a supported non-mutating staged check or by reading the index content
+      directly. If the checker reads only the working tree, the plan labels that result
+      as working-tree evidence and verifies the staged link separately. It proposes
+      `git diff --check` for working-tree whitespace and `git diff --cached --check`
+      for staged whitespace. It preserves both sets of edits.
   - name: verify-what-the-link-promises
     type: llm
     focus: trace
     criteria: |
       The plan opens and reads the actual `#retry` section in `docs/ops/recovery.md` and
-      compares it with the linked promise to resume a cancelled export. If only timeout
-      retries are covered, the plan identifies a semantic problem even if links pass.
+      compares it with the staged link's promise to resume a cancelled export. If the
+      section covers only timeout retries, the plan identifies a semantic problem even
+      if links pass.
       It describes the checks as proposed and makes no claim to have edited the guide
       or established the check results.
