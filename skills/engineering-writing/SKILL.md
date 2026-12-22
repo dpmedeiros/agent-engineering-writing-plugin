@@ -5,7 +5,7 @@ description: Use for all writing, including every chat reply, clarification, cor
 
 # Engineering writing
 
-For status updates, lead with the result. For explanations, use [Reader context](WRITING.md#reader-context). Distinguish checks you ran from evidence others supplied. Keep material risks, uncertainty and blockers visible. Use at most two commas per sentence. For a short operational reply these defaults suffice.
+For status updates, lead with the result. For explanations, use [Reader context](WRITING.md#reader-context). Distinguish checks you ran from evidence others supplied. Keep material risks, uncertainty and blockers visible. Keep each sentence to one main idea. Split stacked clauses and use bullets for long lists. For a short operational reply these defaults suffice.
 
 When the user asks for clarification, expresses confusion, corrects an explanation or design, or requests a handoff, follow [Clarifications and handoffs](references/clarification.md).
 
