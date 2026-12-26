@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "engineering-writing",
-  "version": "0.5.23",
+  "version": "0.6.0",
   "description": "Guidance for drafting and revising engineering communication.",
   "author": {
     "name": "Daniel Medeiros"
@@ -41,7 +41,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Checks whether readers can explain concepts, make decisions, or carry out a documented task. Allows shared headings for clearly grouped example prompts."
+        "release_notes": "Routine replies need no skill lookup. Substantive writing uses one short guide with additional help for documentation and verification."
       }
     }
   }

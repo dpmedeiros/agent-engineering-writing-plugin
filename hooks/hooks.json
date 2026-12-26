@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo \"Use the short writing defaults in ${CLAUDE_PLUGIN_ROOT}/skills/engineering-writing/SKILL.md. Read the entry point if it is not already in context.\""
+            "command": "echo 'Separate verified results from planned work.'"
           }
         ]
       }

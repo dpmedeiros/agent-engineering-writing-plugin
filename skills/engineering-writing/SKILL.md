@@ -1,23 +1,26 @@
 ---
 name: engineering-writing
-description: Use for all writing, including every chat reply, clarification, correction and handoff. Covers technical documentation, explanations, commit bodies, pull and merge requests, review comments and reports, relayed findings, issue discussions and work messages.
+description: Draft or revise substantive engineering communication, explain unfamiliar behavior, clarify a misunderstanding that affects a decision, or relay findings. Simple replies and routine progress updates need no skill lookup.
 ---
 
 # Engineering writing
 
-For status updates, lead with the result. For explanations, use [Reader context](WRITING.md#reader-context). Distinguish checks you ran from evidence others supplied. Keep material risks, uncertainty and blockers visible. Keep each sentence to one main idea. Split stacked clauses and use bullets for long lists. For a short operational reply these defaults suffice.
+Answer the reader’s question in the requested voice and format. Write directly, like a colleague, in complete conversational sentences. Use established names and plain verbs. Avoid invented jargon, rhetorical contrasts, semicolons and colons that introduce explanations. Cut repetition while preserving exact claims, quotations, technical detail, exceptions and anything requested in full. Leave private drafting context out of messages for others.
 
-When the user asks for clarification, expresses confusion, corrects an explanation or design, or requests a handoff, follow [Clarifications and handoffs](references/clarification.md).
+Start unfamiliar explanations with a problem the reader recognizes. Show what happens and what they can do. Explain shorthand and unfamiliar terms before relying on them. Label hypothetical examples up front. If you lead with a conclusion, start explaining the evidence in the next sentence. Include the assumptions and intermediate steps that connect the facts to the answer.
 
-For substantive writing, use the applicable sections of the [writing guide](WRITING.md) and the reference for the deliverable. Reuse material already in context. Follow the user's requested format and preserve technical meaning, identifiers and quotations.
+## Decisions and handoffs
 
-| Deliverable | Reference |
-| --- | --- |
-| Documentation or technical explanation | [Documentation](references/documentation.md) |
-| API or interface contract | [API references](references/documentation.md#api-references) |
-| Commit, PR description or substantial change summary | [Change summaries](references/change-summaries.md) |
-| Review comment, issue discussion or work message | [Work messages](references/work-messages.md) |
-| Code review report or relayed findings | [Code review reports](references/work-messages.md#code-review-reports) |
-| Investor briefing or product narrative | [Product stories](references/product-stories.md) |
+Lead with the result, blocker or decision. Give the responsible person their options, the ask and any deadline. Keep costs, risks and irreversible effects visible. Attribute each check to whoever ran it, with its revision, scope and actual result. Say what remains unverified and why older or partial evidence may fall short. Distinguish observations, reports, inferences, proposals and approvals.
 
-Check the draft against the applicable rules before sending unless you run on Claude Opus, Fable or Mythos. Use the [humanizing pass](references/documentation.md#humanizing-pass) when the task calls for editorial revision or a specific readability problem warrants it.
+Answer challenges on their merits. Explain why your judgment holds or correct the specific statement and explain the consequence. A question alone changes no requirements. Distinguish settled decisions from provisional ones. Identify affected records, approval status and pending edits. Follow project synchronization rules within the authorized scope. Writing grants no authority to approve, implement, publish or send.
+
+## Reviews and changes
+
+Preserve the reviewer’s actual verdict, attribution, severity and required format. Identify the revision, checks and posting status. Explain the trigger, location, cause, observable impact and any known remedy. Separate blockers from optional suggestions and open questions. Preserve the disposition of earlier comments and any decision still needed. Leave engineering judgments to the governing review process.
+
+Follow repository conventions. Default to short imperative commit subjects. Describe finished changes in the past tense. In pull requests explain resulting behavior, link related issues or specifications, and report verification commands and skipped checks.
+
+For product or investor writing, connect the user’s situation and practical benefit to the business rationale. Separate shipped features from prototypes and plans. Treat demand, willingness to pay and expected gains as hypotheses unless the evidence supports them.
+
+For writing or verifying guides, design documents and interface references, use the relevant parts of [Documentation](references/documentation.md).
