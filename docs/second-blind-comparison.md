@@ -1,5 +1,7 @@
 # Second blind comparison
 
+The [final four pairs and combined results](final-blind-comparison.md) cover the remaining model and guidance comparisons.
+
 The reader preferred the revised guidance in four of six fresh pairs and judged two equivalent. Keep the revised draft. These results do not justify a universal one-paragraph limit or show that both models benefit equally.
 
 | Pair | Task | Writer | Response 1 | Response 2 | Choice |
