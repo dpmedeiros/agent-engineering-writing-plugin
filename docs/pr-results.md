@@ -112,9 +112,9 @@ In 0.6.6 the rule allowed commands, hashes and workflow details when needed to e
 
 We restored the original candidate's final two sentences about links and keeping routine details internal, retaining the narrower request to check side effects. No other writing instruction changed between these two runs.
 
-## Final comparison on 0.6.7
+## Comparison on 0.6.7
 
-The final skill SHA-256 is `05bfd0693839f0057e737a495d93990949f7ba274ed52d57547a2f98e80ac5c3`. The first table on this page describes the earlier experiment. This table uses fresh B responses for all five cases, the new follow-up zero runs for A and C, and the four other unchanged A and C packets from the initial comparison. Each cell covers the same tasks and trial counts. The case keys and threshold stayed fixed.
+The 0.6.7 skill SHA-256 is `05bfd0693839f0057e737a495d93990949f7ba274ed52d57547a2f98e80ac5c3`. The first table on this page describes the earlier experiment. This table uses fresh B responses for all five cases, the new follow-up zero runs for A and C, and the four other unchanged A and C packets from the initial comparison. Each cell covers the same tasks and trial counts. The case keys and threshold stayed fixed.
 
 | Writer and condition | Median words | Routine revision | Whitespace command | Scratch path | Input tokens | Output tokens |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -125,11 +125,11 @@ The final skill SHA-256 is `05bfd0693839f0057e737a495d93990949f7ba274ed52d57547a
 | Opus B | 148 | 0 | 2 | 0 | 65,684 | 8,021 |
 | Opus C | 174 | 14 | 6 | 0 | 50,151 | 8,318 |
 
-Both models passed all three trials on each null case. The change is conditional on the input reaching the worker. The supplied tests cover zero, positive and absent values. The revised drafts kept that distinction. All nine B titles per model described the intended effect in the three title cases. Neither the original title results nor the follow-up show an improvement in titles.
+Both models passed all three trials on each null case. The change is conditional on the input reaching the worker. The supplied tests cover zero, positive and absent values. The revised drafts kept that distinction. The independent acceptance author disagreed with my first assessment of the titles. Two Opus titles said to honor zero without saying whether that meant immediate expiry or no timer. This leaves 1/3 Opus zero titles passing. All other title sets passed.
 
 All six pin drafts included the required full revision. All six ordinary retry drafts included the exact interruption command, the new failure, the unrelated clock failure and pending review. Migration drafts kept the dependency and untested restore. Four of six documentation drafts still included the task reference. In the separate screening cases the approval mismatch, credential rotation, measured performance limits and preview template survived. The one-sentence hook example still compressed too much on Opus and left the absence of automated tests implicit on Astra.
 
-Ten fresh opposite-model readers recovered the original target distinctions in the final B bodies. This checks only the five original questions. The new null criterion was scored directly on the writers. Judges preferred B in both orders for nine of the ten first-trial pairs. They preferred A for the Opus migration because it made the sequence explicit. They also sometimes rewarded speculative detail. Repeated tuning on the same examples, prior visibility of the results, and a single pair per writer and task limit generalization. There is no human preference result yet.
+Ten fresh opposite-model readers recovered the original target distinctions in the 0.6.7 B bodies. This checks only the five original questions. The new null criterion was scored directly on the writers. Judges preferred B in both orders for nine of the ten first-trial pairs. They preferred A for the Opus migration because it made the sequence explicit. They also sometimes rewarded speculative detail. Repeated tuning on the same examples, prior visibility of the results, and a single pair per writer and task limit generalization. There is no human preference result yet.
 
 The isolated discovery and reminder checks passed again on both hosts alone and with #93. All 27 offline tests passed. The live tasks used a private adapter with Codex 0.180.0 and Claude Code 2.1.358. The repository reproduces the packets and schedule. It does not include authenticated execution or the private adapter.
 
@@ -137,4 +137,25 @@ The long retry packet exposed a real loss. The first Opus draft disclosed the bl
 
 Across the four versions, 451 completed evaluation calls used approximately 1.144 million input and 167,000 output tokens, or $8.79 list equivalent. This total includes the first 221 calls. The follow-ups used 72 writer calls for 0.6.5 and 48 new writers each for 0.6.6 and 0.6.7, with unchanged controls reused. Each follow-up added ten readers and four judge calls. The latter two versions each added four workflow and long-packet calls. Twelve further calls repeated the long-packet comparison. Failed requests, independent reviews and engineering sessions are separate.
 
-The benefit is narrower than a universal improvement in writing. The final rule reduced routine identifiers and exposed a missed side effect. It did little to suppress whitespace reports on Astra. There is no evidence here to justify changing delivery requirements or adding a mandatory writing stage.
+The independent grader also treated D-17 and S17 as internal because only the handoff identified them. The source did not establish publication rights. Under this conservative interpretation, all three Astra documentation trials and one Opus trial failed privacy. The earlier body questions did not test this. The preview screen exposed the same ambiguity for F-29. Opus also shortened the command in the logging screen. The next revision asks for a standalone behavioral title and public references. It keeps exact reproduction instructions when needed.
+
+## Final candidate 0.6.8
+
+The final skill SHA-256 is `c69609e40a85a67ef29789f7c97d0e3d36a15f96023baef07bcd115295f5d2b3`. We repeated B with the same cases, models, medium effort, keys and tools. The controls are unchanged from the preceding table.
+
+| Writer | Median words A → B | Routine revision A → B | Whitespace command A → B | Scratch path A → B | B input | B output |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Astra | 123 → 96 | 15 → 2 | 9 → 9 | 4 → 0 | 16,650 | 2,124 |
+| Opus | 162 → 157 | 15 → 0 | 9 → 2 | 0 → 0 | 66,216 | 7,787 |
+
+The strongest result is selection. Routine revisions fell from 30/30 to 2/30 while all six required parser pins and all six ordinary reproduction commands survived. The repeated long-packet comparison also retained the command in all six B drafts. Opus lengths changed little. The gain is specific to the tasks tested.
+
+The final titles described the behavior, including what a zero setting does. The writers distinguished the changed null behavior from the matched unchanged case. D-17, S17 and F-29 no longer appeared. The candidate still has weaknesses. Astra routinely mentioned the whitespace command. In single-trial screens Opus shortened `check logs --debug` to `logs --debug`, inferred there was no previous way to preview and crowded the one-sentence hook description. Astra attributed the performance report to support staff without a source and left out the absence of automated hook tests. These cases warrant human attention before release.
+
+Cross-model judges favored B in both orders on seven pairs and A on two. One pair split between B and a tie. The earlier Opus documentation draft distinguished a static comparison from running the command. Its migration draft was more explicit about rollout and recovery. The close choices and speculative details in some preferred answers make this a reason to inspect examples. Model preference cannot settle which version a maintainer wants.
+
+The acceptance author scored all 36 repeated B responses across the five core cases and the negative control as passing. The six title sets each passed 3/3. All ten first-trial reader answers recovered the target distinctions. One reader inferred that #81 must land before backup, an ordering the body did not establish. Recovery of the requested facts does not imply that every additional inference was correct.
+
+A private ledger reconciled 148 distinct sessions against the final comparison. It covers 90 core drafts, 18 negative controls, 18 long handoffs, 12 B screens and ten B readers. We checked Codex user-event bytes and Claude adapter input digests with native request metadata. Both hosts passed discovery and hook checks again. The eight transfer cases ran again on both hosts for 0.6.7 and 0.6.8. The transcript experiment was last run on 0.6.7.
+
+The five versions together used 551 completed evaluation calls at about $10.61 list equivalent, excluding independent review, failed attempts and engineering work. The last 100 include the two sets of 16 transfer calls, 48 new writers, six long handoffs, ten readers and four judges. Historical repeats are included in cost, not pooled into the final scores.
