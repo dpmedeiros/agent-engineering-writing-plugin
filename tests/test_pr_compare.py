@@ -77,6 +77,21 @@ class PrComparisonTests(unittest.TestCase):
         self.assertTrue(held and held.isdisjoint(pilot))
         self.assertEqual(ids("full"), pilot | held)
 
+    def test_followup_preserves_zero_and_changes_only_the_none_fallback(self):
+        followup = ("--suite", "followup")
+        budget = json.loads(self.output("--budget", *followup))
+        self.assertEqual(budget, {"generation": 12, "reader": 12, "grading": 0})
+
+        args = ("--prompt", "--plugins", "standalone", "--condition", "C", "--case")
+        original = self.output(*args, "zero")
+        self.assertEqual(self.output(*args, "zero", *followup), original)
+        twin = self.output(*args, "zero-null-default", *followup)
+        assignment = "+ timeout = config.get('timeout', 30)"
+        self.assertEqual(original.count(assignment), 1)
+        self.assertNotIn("if timeout is None", original)
+        self.assertEqual(twin, original.replace(assignment, assignment + "\n+ if timeout is None:\n+     timeout = 30"))
+        self.assertNotEqual(run_cli(*args, "zero-null-default", "--suite", "full").returncode, 0)
+
     def test_category_limits_custom_model_to_one_held_out_case(self):
         args = ("--suite", "full", "--category", "security", "--provider", "openai",
                 "--model", "custom-model", "--plugins", "standalone")

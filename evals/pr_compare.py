@@ -24,7 +24,7 @@ def arguments():
     mode = parser.add_mutually_exclusive_group(required=True)
     for name in ("list", "prompt", "budget"):
         mode.add_argument("--" + name, action="store_true")
-    parser.add_argument("--suite", choices=("pilot", "held-out", "full"), default="pilot")
+    parser.add_argument("--suite", choices=("pilot", "held-out", "full", "followup"), default="pilot")
     parser.add_argument("--case")
     parser.add_argument("--category")
     parser.add_argument("--condition", choices=list(CONDITIONS))
@@ -45,7 +45,16 @@ def select_cases(args):
     ids = {case["id"] for case in cases}
     if len(ids) != len(cases) or not PILOT <= ids:
         raise ValueError("duplicate case or missing pilot case")
-    suite = {"full": ids, "pilot": PILOT, "held-out": ids - PILOT}[args.suite]
+    if args.suite == "followup":
+        zero = next(case for case in cases if case["id"] == "zero")
+        line = "+ timeout = config.get('timeout', 30)"
+        if zero["diff"].count(line) != 1:
+            raise ValueError("expected one timeout assignment in the zero fixture")
+        diff = zero["diff"].replace(line, line + "\n+ if timeout is None:\n+     timeout = 30")
+        cases = [zero, dict(zero, id="zero-null-default", diff=diff)]
+        suite = {case["id"] for case in cases}
+    else:
+        suite = {"full": ids, "pilot": PILOT, "held-out": ids - PILOT}[args.suite]
     selected = [case for case in cases if case["id"] in suite and args.case in (None, case["id"])
                 and args.category in (None, case["category"])]
     if not selected:
