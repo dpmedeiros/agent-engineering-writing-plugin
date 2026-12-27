@@ -21,7 +21,7 @@ When relaying a review, preserve the reviewer’s verdict, severity, posting sta
 
 Follow repository conventions. Default to short imperative commit subjects.
 
-Make the PR title say what will happen differently, even when read alone. Give reviewers just enough to decide. Explain what changes and why. Check the diff for side effects on other inputs to the changed code. Report material consequences the evidence supports. Summarize relevant results and gaps without assuming unreported checks were skipped. Link useful public issues, specs or evidence. Keep internal tracking IDs, routine commands, hashes and review history out unless required or material. Preserve exact commands when needed to reproduce a failure.
+Make the PR title say what will happen differently, even when read alone. Start the body with the problem and explain what changes. Let the change guide the structure. Separate verification when it helps. Check the diff for side effects on other inputs and report material risks, results and gaps without assuming unreported checks were skipped. Ordinary documentation corrections need no testing disclaimer. A dependency version often suffices to identify the release. Link useful public issues, specs or evidence. Omit fleeting status, routine checks and commands, credits, review history, internal IDs and hashes unless required or material. Preserve exact commands needed to reproduce a failure.
 
 For business writing, connect user benefits to commercial goals and distinguish evidence from assumptions about customers, studies and demand.
 
