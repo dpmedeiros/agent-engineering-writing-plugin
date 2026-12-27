@@ -4,7 +4,15 @@ The [inventory](cases.json) pairs each public task with a private reader questio
 
 ## Prepare a batch
 
-Use a clean checkout with Engineering Writing commit `81768d4d6d4b28a5fc2cff74ce035d1c937e45d3` available. Set `II_REPO` to a local Independent Implementation checkout containing `fe07c8788fedb5ce3fec9a767cedbb1a92795700`. The default is `~/Projects/agent-independent-implementation-plugin`. This is an evaluation input only.
+Use a clean checkout with Engineering Writing commit `81768d4d6d4b28a5fc2cff74ce035d1c937e45d3` available. The offline test suite and comparisons that include shared guidance need a local [Independent Implementation](https://github.com/dpmedeiros/agent-independent-implementation-plugin) checkout containing commit `fe07c8788fedb5ce3fec9a767cedbb1a92795700`. Budget estimates and cases without shared guidance work without that checkout.
+
+In the same shell, run this command from the Independent Implementation checkout to set `II_REPO` to its root.
+
+```sh
+export II_REPO="$(git rev-parse --show-toplevel)"
+```
+
+Return to the Engineering Writing repository root before running these commands.
 
 ```sh
 python3 -B -m unittest discover -s tests -v

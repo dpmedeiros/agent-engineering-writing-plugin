@@ -14,7 +14,6 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = Path("skills/engineering-writing")
 BASELINE = "81768d4d6d4b28a5fc2cff74ce035d1c937e45d3"
-II_REPO = Path(os.environ.get("II_REPO", "~/Projects/agent-independent-implementation-plugin")).expanduser()
 II_REVISION = "fe07c8788fedb5ce3fec9a767cedbb1a92795700"
 PILOT = {"plain", "novice", "relay", "correction", "api", "pitch"}
 SHORT = {"plain", "conclusion", "progress", "idle"}
@@ -83,7 +82,13 @@ def guidance(case, condition):
 
 
 def prompt(case, condition):
-    shared = [pinned(II_REPO, II_REVISION, path) for path in case["ii"]]
+    shared = []
+    if case["ii"]:
+        checkout = os.environ.get("II_REPO")
+        if not checkout:
+            raise ValueError("set II_REPO to the Independent Implementation checkout for this case")
+        repo = Path(checkout).expanduser()
+        shared = [pinned(repo, II_REVISION, path) for path in case["ii"]]
     instructions = "\n\n".join(shared + guidance(case, condition))
     return f"{instructions}\nTask\n{case['task']}\n".encode("utf-8")
 

@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from urllib.parse import unquote, urlsplit
 
@@ -18,10 +19,10 @@ PILOT = {"plain", "novice", "relay", "correction", "api", "pitch"}
 MODELS = ("gpt-6.3-astra", "claude-opus-5-6")
 
 
-def invoke(*args):
+def invoke(*args, env=None):
     return subprocess.run(
         [sys.executable, "-B", "evals/compare.py", *args],
-        cwd=ROOT, capture_output=True, text=True, timeout=15,
+        cwd=ROOT, env=env, capture_output=True, text=True, timeout=15,
     )
 
 
@@ -34,6 +35,31 @@ class ComparisonTests(unittest.TestCase):
     def rows(self, *args):
         listing = self.output("--list", *args)
         return [json.loads(line) for line in listing.splitlines()]
+
+    def test_relay_requires_ii_repo_but_plain_prompts_and_budgets_do_not(self):
+        with tempfile.TemporaryDirectory() as home:
+            env = dict(os.environ, HOME=home, USERPROFILE=home)
+            env.pop("II_REPO", None)
+            for settings in (env, dict(env, II_REPO="")):
+                self.check_unconfigured_repo(settings)
+
+    def check_unconfigured_repo(self, env):
+        with self.subTest(ii_repo=env.get("II_REPO"), operation="relay prompt"):
+            result = invoke("--prompt", "--case", "relay", "--condition", "B", env=env)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, "")
+            self.assertIn("II_REPO", result.stderr)
+            self.assertNotIn("Traceback", result.stderr)
+
+        with self.subTest(ii_repo=env.get("II_REPO"), operation="plain prompt"):
+            result = invoke("--prompt", "--case", "plain", "--condition", "B", env=env)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("\nTask\n", result.stdout)
+
+        with self.subTest(ii_repo=env.get("II_REPO"), operation="relay budget"):
+            result = invoke("--budget", "--case", "relay", env=env)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)["generation"], 6)
 
     def test_pilot_schedules_each_combination_once(self):
         rows = self.rows("--suite", "pilot", "--trials", "2")

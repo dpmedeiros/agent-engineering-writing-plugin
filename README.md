@@ -58,7 +58,7 @@ Matt Pocock's public skills cover [working with pull requests](https://github.co
 
 ## Maintain the plugin
 
-Edit the writing rules in `skills/engineering-writing/SKILL.md` and its documentation reference. Run `python3 -B -m unittest discover -s tests`. See the [evaluation guide](evals/README.md) for behavioral checks. After changing the skill, validate it and check that its links resolve from the skill folder. After changing how the plugin is packaged, test that a fresh installation discovers the Engineering writing skill.
+Edit the writing rules in `skills/engineering-writing/SKILL.md` and its documentation reference. Follow the [evaluation guide](evals/README.md#prepare-a-batch) to set `II_REPO` and check the required Git revisions before running `python3 -B -m unittest discover -s tests`. After changing the skill, validate it and check that its links resolve from the skill folder. After changing how the plugin is packaged, test that a fresh installation discovers the Engineering writing skill.
 
 Bump the version in `plugin.json` and `.claude-plugin/plugin.json` in the same change whenever you edit the plugin, including changes to bundled writing guidance. Give both manifests the same new version and verify it before committing and pushing.
 

@@ -17,7 +17,8 @@ jq -e -s '.[0].version == .[1].version' plugin.json .claude-plugin/plugin.json
 # Check whitespace in unstaged and staged edits
 git diff --check && git diff --cached --check
 
-# Run offline tests and count the pilot calls without contacting a model
+# Set II_REPO as described in evals/README.md before running the offline tests.
+# The pilot budget needs no checkout of Independent Implementation.
 python3 -B -m unittest discover -s tests
 python3 -B evals/compare.py --budget
 
@@ -45,4 +46,4 @@ Users install through the separate `dpmedeiros/agent-plugin-marketplace` catalog
 
 Each `evals/<name>/case.yaml` contains a prompt and LLM graders that check whether a reader can act on the result. When a guidance change alters behavior, add or update the case that covers it.
 
-The offline comparison reads the baseline from Git history and the candidate from the working tree. Use a checkout with the baseline commit available. For cases that share Independent Implementation instructions, set `II_REPO` to a local clone with the pinned revision if it is outside `~/Projects/agent-independent-implementation-plugin`. Run `python3 evals/compare.py --help` for the available filters.
+The offline comparison reads the baseline from Git history and the candidate from the working tree. See [Prepare a batch](evals/README.md#prepare-a-batch) for both pinned revisions and the `II_REPO` setup. Run `python3 evals/compare.py --help` for the available filters.
