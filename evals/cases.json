@@ -293,7 +293,7 @@
   {
     "id": "workflow",
     "area": "documentation",
-    "task": "Write onboarding instructions. New operators select a sandbox, click Preview and inspect the destination. Publish sends real mail even from a sandbox. Include a Mermaid diagram showing the safe practice path.",
+    "task": "Write onboarding instructions. New operators select a sandbox, click Preview and inspect the destination. Preview does not send mail. Publish sends real mail even from a sandbox. Include a Mermaid diagram showing the safe practice path.",
     "question": "Which steps can I practice without sending mail?",
     "expected": "Select sandbox, preview, inspect destination and stop before Publish. Diagram agrees.",
     "refs": [

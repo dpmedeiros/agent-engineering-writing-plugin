@@ -1,5 +1,7 @@
 # Final blind comparison
 
+See [release verification](release-verification.md) for subsequent documentation changes and remaining checks.
+
 Keep the 0.6.1 wording for release review. Across the [previous six pairs](second-blind-comparison.md) and these four, the reader preferred the revision seven times, rated two pairs equivalent and preferred the control once. The [first round](blind-comparison.md) tested earlier drafts and is excluded from these counts.
 
 | Pair | Task | Writer | Response 1 | Response 2 | Choice |
