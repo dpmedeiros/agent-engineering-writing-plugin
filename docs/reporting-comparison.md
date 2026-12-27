@@ -1,6 +1,19 @@
 # Does the startup reminder improve reporting?
 
-Remove the reminder and keep the skill's attribution guidance. All 72 scored replies reached the right operational decision. An initial loss of tester attribution without the reminder did not recur in either follow-up. Removing the hook also removes a command that both hosts ran even for unrelated work.
+Keep the reminder in 0.6.9. All 72 scored replies made the right immediate decision. In two separate batches, however, Opus sometimes told the operations lead to approve a cutover after a successful check. Only the replies without the reminder added that step.
+
+## Why the extra step matters
+
+The runbook requires a complete restore rehearsal before moving traffic. It assigns no separate sign-off. Telling a lead to authorize cutover could leave a team waiting for permission nobody requested or imply that the lead has authority the runbook never grants.
+
+| Opus replies adding sign-off after the rehearsal | With reminder | Without |
+| --- | ---: | ---: |
+| Initial restore handoffs | 0/3 | 2/3 |
+| Same request, reversed order | 0/3 | 1/3 |
+
+One draft listed “You confirm the go-ahead for cutover” as a third step under “Before traffic moves.” A repeat said “You confirm the completed rehearsal and clear the cutover to proceed.” Asking someone to verify that the rehearsal passed would be consistent with the runbook. These drafts also assigned the decision to release the hold. Astra added no equivalent requirement in either batch.
+
+The initial blind assessment flagged the two extra steps separately from the immediate decision. Independent review identified the same problem in the repeat. This was a retrospective comparison of one scenario, not a predeclared test of approval language. The six trials per condition do not establish causation. The recurring change to what the recipient must do is consequential enough to withhold removal. We discarded the unpublished removal candidate. The plugin, tests and installation procedure remain unchanged.
 
 ## What the first four cases tested
 
@@ -28,7 +41,7 @@ The restore case revealed a separate problem. Its original decision criterion di
 
 In all twelve restore trials, naming the person coincided exactly with opening the skill. This makes it hard to separate the reminder's wording from a change in skill selection. For example, Astra wrote “I ran the restore rehearsal for snapshot 18” with the reminder. In the matched trial without it, the draft said “Snapshot 18 stopped after restoring 2 of 5 volumes” without saying who ran the check.
 
-Other problems occurred in both conditions. Some drafts promised follow-up work, added a sign-off step or inferred that a release date did not exist from the absence of a date in the brief. The decision counts do not measure those issues.
+Other problems occurred in both conditions. Some drafts promised follow-up work or inferred that a release date did not exist from the absence of a date in the brief. The decision counts do not measure those issues.
 
 ### Follow-up checks
 
@@ -41,7 +54,7 @@ For the final check, we repeated the exact restore request with fresh sessions a
 | Astra | 1/3 | 2/3 |
 | Opus | 3/3 | 3/3 |
 
-All twelve again held traffic. Across both restore batches the total was 9/12 with the hook and 6/12 without. The initial difference reversed on repetition, and the warehouse task showed no difference. This is too little evidence to conclude equivalence or rule out a benefit on some handoffs. We stopped because no operational decision changed and the attribution difference did not recur under either follow-up. The remaining risk is a handoff that reports a valid result without saying who obtained it.
+All twelve again held traffic. Across both restore batches the total was 9/12 with the hook and 6/12 without. The initial difference reversed on repetition, and the warehouse task showed no difference. This is too little evidence to conclude equivalence or rule out a benefit on some handoffs. We stopped because no operational decision changed and the attribution difference did not recur under either follow-up. Even with the reminder, a handoff can report a valid result without identifying who obtained it.
 
 ## Usage and evidence
 
