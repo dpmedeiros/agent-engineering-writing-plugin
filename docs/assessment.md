@@ -1,5 +1,7 @@
 # What should the writing plugin decide?
 
+See the [blind comparisons and revised 0.6.1 candidate](blind-comparison.md) for the follow-up to this 0.6.0 assessment.
+
 Keep the reader’s task, the reason for a conclusion and the limits of the evidence visible. Remove the compulsory report layout. At [0.5.23](https://github.com/dpmedeiros/agent-engineering-writing-plugin/tree/81768d4d6d4b28a5fc2cff74ce035d1c937e45d3), even a relay of someone else's review could trigger a new severity judgment. The recipient needs to know whose judgment it was and what blocks release. A style guide cannot supply a new verdict.
 
 ## What the history supports

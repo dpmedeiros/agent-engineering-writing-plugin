@@ -1,0 +1,126 @@
+# What the reader preferred
+
+The reader rejected three of the four review pairs. They slightly preferred one relay in the fourth pair and still found it repetitive. Both integration reviews failed to satisfy them on both models. The strongest signal for the next experiment was to explain each problem once, with enough detail to act.
+
+## Twelve matched pairs
+
+Each pair used the same source material and writer at medium effort. The reader saw the task and two unedited outputs, one pair at a time. The key stayed hidden through the last choice. The [usage ledger](usage.tsv) identifies the corresponding runs. This comparison excludes the earlier unmatched correction example.
+
+- **A** used the original 0.5.23 guidance.
+- **B** used the 0.6.0 draft at `f899c0e`.
+- **C** omitted Engineering Writing. Applicable engineering instructions stayed fixed.
+- **E** gave a fresh instance of the same model the B draft and original task for a targeted edit.
+
+| Pair | Case | Writer | First | Second | Choice |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | novice | Astra | B | A | First |
+| 2 | relay | Opus | C | B | Neither |
+| 3 | pitch | Astra | C | A | Second |
+| 4 | challenge | Opus | B | A | Second |
+| 5 | api | Astra | B | C | Second |
+| 6 | integration | Opus | C | A | Neither |
+| 7 | relay | Astra | A | B | Second, slightly |
+| 8 | novice | Opus | B | E | Neither |
+| 9 | challenge | Astra | C | A | Second |
+| 10 | api | Opus | B | A | Second |
+| 11 | pitch | Astra | E | B | Equivalent |
+| 12 | integration | Astra | B | C | Neither |
+
+The challenge and integration outputs came from held1. The corrected API B samples came from docs1 trial 1. Edits came from edit1. The rest came from pilot1. This is a preference sample from one reader across six scenarios. The same scenario can appear twice. Six of seven decisive choices favored the second position. There was no reversed-order replication. The presentation and comments in the preceding conversation could also influence recall.
+
+A won four of seven appearances, B two of nine and C one of six. The four direct A/B comparisons split evenly. Neither of the two editing comparisons produced a preference for the edit. These results support no general winner.
+
+## What the choices tell us
+
+The reader found a short first paragraph sufficient for the missing sale and preferred saving extra explanation for a follow-up. For a failed write, a concrete cause such as a full disk helped. The extra discussion around it made the reply too long. Those preferences can coexist. Give the causal link that answers the question and stop before introducing a second task.
+
+Both investor comparisons elicited a request for paragraph breaks between thoughts. The tasks explicitly asked for one paragraph, so the instruction to follow the requested format remains important. A new prompt without the paragraph constraint would better test the default.
+
+The two preferred API samples included unsupported details. One supplied a success code and the other inferred no side effects. A preference for the overall entry cannot establish either fact. Retain separate checks for the factual contract even when the reader likes the presentation.
+
+## Follow-up experiment
+
+We tested two shorter entries with the existing public tasks, prewritten questions, frozen Independent Implementation revision, medium effort and opposite-provider readers from the [comparison protocol](../evals/README.md). Only the skill body changed. The description and documentation reference were fixed. The original B prompt hashes for novice, relay and integration matched exactly, so we reused their first observations. For API, use the three B samples from docs1. For pitch, use the initial pilot and two repeats.
+
+**D, 239 words.** This version asked the writer to stop once the reader could understand or decide, keep related facts together, state a finding once with its impact and avoid repeating it in a new format. It removed specialist guidance for commercial and repository messages.
+
+The six-call D pilot with six additional readers cost about $0.13 at list rates. This suggested about $2.28 for 204 further invocations at the same mean, before longer verification plans. The follow-up targeted the cases behind the feedback, an unused handoff, transfer to a small PR and a multi-defect report, and the existing documentation safeguards. We left the two single screens descriptive.
+
+Both D models shortened the relays. The separate assessor also flagged a lost distinction between reporting and running tests in one Opus relay. In the handoff, two of three readers of Opus D answers treated the owner's confirmation or approval as unknown. The source says blue was approved Tuesday and confirmed Friday, with accessibility testing pending. Treating an outstanding test as an outstanding decision changes what the recipient believes they can act on. This justified a targeted correction.
+
+**F, 333 words.** The follow-up kept D's stopping rule and restored a narrower set of evidence, review, approval, business and change-summary requirements. It tells writers to report approvals, deployments and checks separately. Neither the hook nor the trigger changed. A confirmation and a test appearing together in the source still leave room for misinterpretation.
+
+## Reconstruct the comparison
+
+Use the [original draft](https://github.com/dpmedeiros/agent-engineering-writing-plugin/tree/f899c0eef3fef47775919d1e23bfe479b859af92) for B. For the experimental arms emit the same B prompt with only the entry replaced, preserving the task, any applicable role and documentation text, and the final newline. D is preserved below as a historical stimulus. Exclude this report and the answer keys from participant access.
+
+```markdown
+---
+name: engineering-writing
+description: Draft or revise substantive engineering communication, explain unfamiliar behavior, clarify a misunderstanding that affects a decision, or relay findings. Simple replies and routine progress updates need no skill lookup.
+---
+
+# Engineering writing
+
+Answer the reader’s question and stop when they can understand or decide. If the opening paragraph does that, end there. Skip generic next steps.
+
+For decisions and handoffs, lead with the outcome. Whenever you lead with a conclusion, start explaining the evidence in the next sentence. State each finding once, with its impact. Start a new paragraph when the thought changes. Don’t repeat facts in another format.
+
+For unfamiliar topics, start with a recognizable problem. Explain unfamiliar terms, assumptions and the steps that connect cause to effect. Show a concrete failure when it helps. Label hypotheticals up front.
+
+Attribute checks to whoever ran them. Preserve the revision, scope, results and gaps. Never fill gaps with guesses. Keep reports, inferences, proposals and approvals distinct.
+
+Relay the reviewer’s actual verdict and severity. Separate blockers from optional suggestions and open questions. Leave judgment and authorization with their owners.
+
+Follow the requested voice and format. Write complete conversational sentences with plain verbs and established names. Avoid invented jargon, rhetorical contrasts, semicolons and colons introducing explanations. Preserve technical precision, exceptions, exact quotations and anything requested in full. Omit private drafting context.
+
+For writing or verifying guides, design documents and interface references, use the relevant parts of [Documentation](references/documentation.md).
+```
+
+
+## What changed for readers
+
+Median reply lengths below count whitespace-separated words in three trials per cell. Each column compares the first draft, the shortest experiment and the revision that restored selected safeguards. They measure length only.
+
+| Task | Astra B / D / F | Opus B / D / F |
+| --- | ---: | ---: |
+| Relay a review | 133 / 63 / 68 | 196 / 76 / 81 |
+| Review combined changes | 352 / 120 / 178 | 447 / 285 / 313 |
+| Explain a missing sale | 49 / 49 / 40 | 233 / 154 / 150 |
+| Summarize a long thread | 48 / 22 / 33 | 106 / 43 / 46 |
+
+The six simulated readers of F handoffs identified blue as approved, the links as live and accessibility testing as pending. One Opus answer still said the decision depended on testing. Readers recovering a fact does not clear an unsupported dependency in the source text. All six integration readers identified the field mismatch and missing combined check. Even after shortening, Opus integration reports still ran to more than 300 words. No human has rated these new samples.
+
+A separate assessor received shuffled responses with the writer and condition removed. F met the narrow expected meaning on 36 of 40 tasks. The four misses were all relays. All six readers distinguished the blocker and optional suggestion, but all three Opus writers and one Astra writer identified who **reported** successful tests without saying who **ran** them. Two Opus replies also turned the narrator's lack of posting into a claim about everyone.
+
+The narrow count misses other defects. One integration answer inferred that no test existed because none ran. Another assumed silent failure and required compatibility with both names. Both multi-defect answers inferred that no fixes were made from the absence of a request. Two pitches specified unconfirmed comparative studies and another understated evidence of demand. A novice answer promised future inclusion. Three API answers added publishing commentary. The two single-trial cases cannot establish frequency.
+
+The assessor accepted 36 of 36 F replays against the existing YAML criteria. These were tool-free prompts. One answer called an installer untested from missing smoke-test evidence, another assumed a modified file rather than allowing a newly staged file, and three stretched the short-paragraph request. Keep those distinctions visible even when a rubric passes.
+
+## Recommended draft
+
+**G, 343 words.** Keep the stopping and paragraph guidance. Restore explicit attribution to the person who ran each check and limit posting claims to known actions. The first follow-up cost about $2.48 for 216 calls. We budgeted about $0.14 more for six fresh relays and six independent readers. In G, five of six replies named the test runner, up from two with F. Astra trial one still gave only the reporter. All six limited posting claims to their own actions. Astra used three section headings in two replies, even though there was only one blocker. Median lengths were 78 words on Astra and 77 on Opus. These are direct observations of the text, with no blind human preference judgment on G.
+
+For example, Opus B opened its relay with a heading about the release blocker and then restated it.
+
+> **d91 is blocked for release by a data loss bug in `save.py`**
+>
+> The independent reviewer found one release blocker in d91 and made one optional suggestion.
+
+It later proposed a fix and assigned follow-up work. Opus G trial two gave this complete reply.
+
+> The independent review of d91 found one problem that blocks release. `save.py:41` deletes the original file before writing its replacement, so if that write fails, the user's only copy is lost.
+>
+> The reviewer also suggested renaming `count` to `total` at `stats.py:8`. That change is optional and doesn't affect the release.
+>
+> The reviewer ran the unit tests and reported that they passed. I haven't run any tests myself, and I haven't posted the review anywhere.
+
+The final entry requires one 343-word read for substantive replies and 786 words with the documentation reference. Routine replies still require none. Compare [the original reading paths](assessment.md). The six-word reminder is separate. No preference change needs approval. We have no reason to mandate a second pass or a word limit.
+
+## Evidence boundaries
+
+The [follow-up ledger](follow-up-usage.tsv) adds 132 generations including 36 YAML replays, and 96 simulated readers. Each row represents one fresh invocation. No failures or skips count toward these totals. Two qualification requests and independent assessment and engineering work are outside the ledger. Astra used 62,686 input and 13,040 output tokens, about $1.02 at the [original rates](results.md). Opus used 390,895 input and 30,528 output tokens and reported $1.58. Combined list equivalent was about $2.60, excluding qualification and review. Actual subscription charges are unknown.
+
+For F use the entry at `afcce7f`. For G use the [current entry](../skills/engineering-writing/SKILL.md) with the B selector. For example, run `python3 -B evals/compare.py --prompt --case relay --condition B | sha256sum` and compare with g1. The ledger retains batch-local trial numbers. The first history trial is in shortExtra and the two additional trials are in shortHist. The first novice, integration and relay trials use the earlier B runs and short1 for D, followed by short23. All replays in finalnative1 used F.
+
+Only the relay was rerun on G. The other F outcomes remain evidence about F. Integration is now a tuning case. Further repeats on these prompts would not establish spontaneous selection or human preference. Before release, test selection in authenticated disposable hosts, and check a fresh combined review and handoff for repetition, evidence attribution and unsupported dependencies. Keep the [release order](assessment.md#independent-implementation-and-release-order) unchanged.
