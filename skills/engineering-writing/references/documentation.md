@@ -6,7 +6,9 @@ Show when to use the feature, what the reader needs and how to start. Distinguis
 
 Give a representative example when it helps someone start. Make each prompt independently copyable in its own Markdown block quote. A shared heading works when the surrounding text distinguishes the tasks. Add individual labels only where needed.
 
-Show who performs each operation, what it reads or changes, where output goes and how to recognize success before continuing. Explain how settings are discovered, which take precedence and when readers need to supply them. If the tool cannot find a settings file automatically, tell readers where to include its path, for example `config/team.yml`. Distinguish previews from writes and database transactions from Git commits. Use a diagram when it clarifies dependencies or state changes. Explain the outcome in the reader’s terms.
+Show who performs each operation, what it reads or changes, where output goes and how to recognize success before continuing. Explain how settings are discovered, which take precedence and when readers need to supply them. If the tool cannot find a settings file automatically, tell readers where to include its path, for example `config/team.yml`. Explain the outcome in the reader’s terms.
+
+Distinguish previews from writes and database transactions from Git commits. Use a diagram when it clarifies dependencies or state changes. Show where readers must stop in both the steps and any diagram. Include only documented contacts, escalation and recovery steps. Keep author checks out of published instructions.
 
 ## Interface contracts
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "engineering-writing",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "Guidance for drafting and revising engineering communication.",
   "author": {
     "name": "Daniel Medeiros"
@@ -41,7 +41,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Routine replies need no skill lookup. Substantive writing uses one short guide with additional help for documentation and verification. The documentation guide now gives an example path for settings files a tool cannot find automatically."
+        "release_notes": "Routine replies need no skill lookup. Substantive writing uses one short guide with additional help for documentation and verification. The documentation guide shows how to identify settings files, mark stopping points in procedures and diagrams, and keep author checks out of reader instructions."
       }
     }
   }
