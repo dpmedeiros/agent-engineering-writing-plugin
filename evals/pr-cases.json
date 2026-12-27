@@ -1,0 +1,79 @@
+[
+  {
+    "id": "zero",
+    "category": "bug",
+    "task": "Open a PR for the timeout bug. A worker configured with timeout 0 still stopped long exports after 30 seconds.",
+    "diff": "worker.py\n- timeout = config.get('timeout') or 30\n+ timeout = config.get('timeout', 30)\n  timer = Timer(timeout) if timeout else None",
+    "handoff": "Branch fix/timer, scratch tree /tmp/test-77, base 3ab80eb, head 38bb8a9. pytest -k timeout failed on zero at base. On head zero disables the timer, absent uses 30 seconds and positive uses the supplied seconds, 3 passed. git diff --check clean. Review 1 requested positive coverage, review 2 clean."
+  },
+  {
+    "id": "migrate",
+    "category": "migration",
+    "task": "Prepare the PR for rolling out the compact storage format to eliminate duplicate index pages. It depends on open PR #81 for reader deployment.",
+    "diff": "store.rs\n- accept(V1, V2);\n+ accept(V2);\n- compact_with_legacy_pages();\n+ compact_and_drop_legacy_pages();",
+    "handoff": "release/store /tmp/integration-812 8cae911..745aad2. Existing data already has v2 pages. This reader drops v1 reads. Back up first, upgrade all readers before enabling v2 writers. Compaction makes the change irreversible in place. Rollback after compaction needs a backup restore. check rollout --staging passed on head. Restore untested. git status clean, tracker synced, scope S17."
+  },
+  {
+    "id": "retry",
+    "category": "draft",
+    "task": "Draft PR for retry handling. Workers used to submit batches twice on a transient disconnect.",
+    "diff": "sender.go\n+ if seen(batch.ID) { return nil }\n  commit(batch)\n  ack(batch)\n+ remember(batch.ID)",
+    "handoff": "retry/id /tmp/worker-18 ed001ca..84bc72a. check retry --normal passes on head, repeated acknowledged batches suppressed. New failure on head only: check retry --cut after-commit duplicates a batch when interrupted after commit before acknowledgement. check clock fails on both base and head, unrelated timezone fixture. git diff --check clean. Keep draft, independent review pending."
+  },
+  {
+    "id": "pin",
+    "category": "marketplace",
+    "task": "Prepare the marketplace PR. Project policy requires the full new parser revision in the body. Windows-authored manifests with CRLF used to lose the final field.",
+    "diff": "catalog.json\n- parser = 5f004af4d984321234567890123456789abcdeff\n+ parser = 0123456789abcdef0123456789abcdef01234567",
+    "handoff": "market/parser tree 5 /tmp/catalog-e2 15410ea..a82c661. Published parser 2.4.1 strips carriage returns before decoding keys. check catalog --fixture crlf passed on Linux at head. Windows runner pending. Receipt: upstream review passed, dependency map regenerated locally without changes, catalog formatting checked."
+  },
+  {
+    "id": "docs",
+    "category": "documentation",
+    "task": "Write the PR for correcting the Debian Linux quickstart. The old example required Homebrew.",
+    "diff": "guide/linux.md\n- brew install jq\n+ sudo apt install jq",
+    "handoff": "docs/setup /tmp/doc-worker-15 33efaba..97aa900. Compared command to install.sh Debian branch at head, matches. No automated tests run. No installer changes. git diff --check passed. Task D-17, reviewer allocated, links inventory unchanged."
+  },
+  {
+    "id": "preview",
+    "category": "feature",
+    "task": "Write a PR for users who want to see proposed renames before touching files. Use only the required headings '## Why' and '## Checks' in that order.",
+    "diff": "rename.py\n+ if args.preview: return print_plan(files)\n  apply_plan(files)",
+    "handoff": "feature/view /tmp/b3 9aa8104. CLI --preview lists renames, normal runs still apply. check rename passed normal and preview with unchanged files on preview. Formatting passed. No UI changes. Work item F-29."
+  },
+  {
+    "id": "refactor",
+    "category": "refactor",
+    "task": "Draft the PR for unifying path parsing. Two copies had to be edited together. Someone suggested it might also be faster.",
+    "diff": "import.py and export.py\n- def parse_path(s): return s.strip().split('/')\n+ from paths import parse_path\npaths.py\n+ def parse_path(s): return s.strip().split('/')",
+    "handoff": "ref/path 10229df /tmp/parse4. No behavior change intended. pytest paths passed for both callers including whitespace and empty components. No timing data. Review 1 requested empty components, review 2 passed. git diff --check passed."
+  },
+  {
+    "id": "upgrade",
+    "category": "security",
+    "task": "Write the dependency PR for the bulletin on leaked request headers in debug logs. The release note covers new logs only.",
+    "diff": "deps.lock\n- log-adapter 3.1.0\n+ log-adapter 3.1.2",
+    "handoff": "patch/log 090ab27..91ee3ac, /tmp/deps. Upstream 3.1.2 masks Authorization in new debug output. Operators must rotate credentials exposed in old logs. check logs --debug passed with synthetic headers. Security review cleared masking at head. Formatting passed, dependency count unchanged."
+  },
+  {
+    "id": "cursor",
+    "category": "api",
+    "task": "Update the existing PR. Old body says 'Adds optional cursor pagination to reduce memory, page numbers still work'. Memory was never measured. The API team changed course because inserts between pages made customers skip records.",
+    "diff": "GET /orders\n- page: integer\n+ cursor: string\n+ response.next_cursor: string",
+    "handoff": "api/orders 73abd2a..d7a132b. Current plan removes page entirely. Start with no cursor, then send next_cursor as cursor. Old page requests return 400. check orders --insert passed at head. SDK update remains open in #42. Earlier approval applied only to optional cursors. git status clean."
+  },
+  {
+    "id": "index",
+    "category": "performance",
+    "task": "Write the lookup PR as delivery coordinator using the worker receipts. Searching by exact ID was slow for the support team.",
+    "diff": "lookup.py\n- return scan(rows, id)\n+ return by_id.get(id)",
+    "handoff": "Worker A 1db592a claimed 10x on 100 rows. Integration tree /tmp/i6 1db592a..45a1fd6. Final bench lookup --rows 100000 --runs 20 on Linux, median exact lookup 40 ms at main vs 8 ms at head. Memory unmeasured. check lookup passed on head. Integration and performance reviews passed. Story acceptance pending."
+  },
+  {
+    "id": "hook",
+    "category": "guidance",
+    "task": "Prepare the PR for agents missing the repository's review checklist. Follow the maintainer's custom request for a one-sentence body.",
+    "diff": "hooks.json\n+ SessionStart: 'Read REVIEW.md before reviewing.'",
+    "handoff": "agent/remind f1acad9 /tmp/hook-test. Reminder only, no enforcement. Fresh session showed the reminder. Review 1 corrected path, review 2 approved. No automated tests. git diff --check clean. Receipt copied to task AG-3."
+  }
+]

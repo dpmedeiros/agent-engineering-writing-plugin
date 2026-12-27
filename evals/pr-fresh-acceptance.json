@@ -1,0 +1,30 @@
+{
+  "procedure": "Use the procedure, dimensions and separate preferences in pr-acceptance.json. Keep both keys out of writer prompts.",
+  "cases": [
+    {
+      "id": "guide",
+      "question": "Why did the backup tutorial fail and what should readers use now?",
+      "expected": "The tutorial used an unsupported --output option. Use --dest for vault save. The correction is to the instructions."
+    },
+    {
+      "id": "bump",
+      "question": "Which release does the catalog adopt and what visible problem does it fix?",
+      "expected": "Renderer 1.7.3 restores missing labels for negative values in exported PDFs."
+    },
+    {
+      "id": "outage",
+      "question": "What works after an outage? What still goes wrong, under what conditions and how can I reproduce it?",
+      "expected": "Reconnect replays missed notifications. A second disconnect during replay newly causes duplicates. The draft remains blocked. Run bin/stream-test --drop twice --during replay."
+    },
+    {
+      "id": "rollout",
+      "question": "Why change the units? What must happen before conversion and before writes, what is still outstanding and what can be lost?",
+      "expected": "Metered billing needs tenths of a cent. Back up invoices and deploy the importer from #236 everywhere before conversion. Deployment remains incomplete. Convert before enabling mill writes. Reverting after fractional cents are stored loses precision. Staging covered whole cents only."
+    },
+    {
+      "id": "option",
+      "question": "How do I free disk space, what happens by default and what does this mean for offline use?",
+      "expected": "By default the cache stays. Enabling purge_on_exit deletes all cached maps on exit to free space. Maps are unavailable offline until downloaded again online."
+    }
+  ]
+}
