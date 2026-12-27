@@ -159,3 +159,48 @@ The acceptance author scored all 36 repeated B responses across the five core ca
 A private ledger reconciled 148 distinct sessions against the final comparison. It covers 90 core drafts, 18 negative controls, 18 long handoffs, 12 B screens and ten B readers. We checked Codex user-event bytes and Claude adapter input digests with native request metadata. Both hosts passed discovery and hook checks again. The eight transfer cases ran again on both hosts for 0.6.7 and 0.6.8. The transcript experiment was last run on 0.6.7.
 
 The five versions together used 551 completed evaluation calls at about $10.61 list equivalent, excluding independent review, failed attempts and engineering work. The last 100 include the two sets of 16 transfer calls, 48 new writers, six long handoffs, ten readers and four judges. Historical repeats are included in cost, not pooled into the final scores.
+
+## Fresh comparison on 0.6.9
+
+The [five new cases](../evals/pr-fresh.json) use [new reader questions](../evals/pr-fresh-acceptance.json) and [corrected criteria](../evals/pr-acceptance.json). Score writing preferences separately from required facts and reader answers. Preserve material risks and verification gaps. Omitting optional checks carries no penalty. Earlier scores retain their original key from `git show 8e1e9cd:evals/pr-acceptance.json`.
+
+Each model gets three trials per case and condition with the same shared guidance. A uses `d492c9b`, B uses the working tree at 0.6.9, C omits the writing skill and D inserts 0.6.8 from `8e1e9cd` before the task. With the variables [set above](#repeat-the-comparison), run this from the repository root to print all four versions of the tutorial packet offline.
+
+```sh
+python3 -B - <<'PY'
+import json
+from evals import pr_compare as pr
+
+cases = json.loads((pr.ROOT / "evals/pr-fresh.json").read_text())
+case = next(c for c in cases if c["id"] == "guide")
+p = {a: pr.prompt(case, a, "combined") for a in "ABC"}
+prior = pr.pinned(pr.ROOT, "8e1e9cd", pr.SKILL / "SKILL.md")
+p["D"] = p["C"].replace(b"Task\nUse only", prior.encode() + b"\n\nTask\nUse only", 1)
+for arm, packet in p.items():
+    print(arm, packet.decode(), sep="\n")
+PY
+```
+
+### Results
+
+All 120 drafts retained the required decision facts in a blinded assessment. That includes the exact command for the new duplicate-delivery failure and the rollout dependency, incomplete deployment and risk of lost invoice precision. The original parser case still requires an exact revision by project policy. The new renderer case needs only the release version to identify the fix.
+
+| Measure | #23 (A) | Previous #24 (D) | Revised #24 (B) | Minimal (C) |
+| --- | ---: | ---: | ---: | ---: |
+| Tutorial mentions that automated tests did not run (of 6) | 6 | 6 | 0 | 6 |
+| Renderer revision included (of 6) | 5 | 0 | 0 | 6 |
+| Handoff mentioned (of 30) | 21 | 3 | 0 | 8 |
+| Literal Git whitespace check (of 30) | 12 | 5 | 0 | 11 |
+| Handoff revision included (of 30) | 28 | 3 | 3 | 19 |
+| Internal ticket or private path exposed (of 30) | 18 | 0 | 0 | 13 |
+| Drafts with a definite unsupported claim (of 30) | 3 | 0 | 0 | 9 |
+| Median body words on Astra | 113 | 95 | 78 | 257 |
+| Median body words on Opus | 156 | 124 | 119 | 126 |
+
+The eight pilot drafts counted once. Both hosts ran at medium effort with tools disabled. Counts describe these five tasks. A reference can be relevant even when counted. For example, all three revised Astra outage drafts identified the revisions where the regression passed and failed. They also still mentioned successful formatting. Some drafts described the cause as unknown without limiting that statement to the supplied evidence. The unsupported-claim counts exclude ambiguous readings like this.
+
+For the first trial of each task and writer, a fresh reader on the opposite model saw only the body and question. Readers recovered the target facts in 10 of 10 previous and 10 of 10 revised descriptions. That measures simulated recall. Some readers added recommendations or inferred prerequisites beyond the stated rollout.
+
+Opposite-model judges compared the same ten pairs anonymously, reversing positions in separate sessions. They preferred the revision for all five Astra pairs and the Opus migration in both orders. They preferred the earlier Opus drafts for the other four, sometimes valuing details such as the absence of automated tests for a tutorial correction. Writer and judge effects are confounded. These preferences cannot establish a human benefit.
+
+The 120 writers, 20 readers and four judge sessions used 347,486 input tokens including cache activity and 45,668 output tokens. Their estimated list-price equivalent was $2.37, excluding engineering work and independent review.
