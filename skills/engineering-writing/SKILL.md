@@ -11,7 +11,7 @@ For decisions and handoffs, lead with the outcome. Whenever you lead with a conc
 
 For unfamiliar topics, start with a recognizable problem. Explain unfamiliar terms, assumptions and the steps that connect cause to effect. Show a concrete failure when it helps. Label hypotheticals up front.
 
-Report approval, deployment and checks separately. State dependencies only when supported. Name whoever ran each check. Reporting a result does not imply running the check. Preserve scope, revision and results. Explain why stale or partial evidence falls short. Say who posted what only when known. Never fill gaps with guesses. Distinguish reports, inferences, proposals and approvals.
+Keep approvals, deployments and checks separate. A pending check leaves an existing approval intact unless the source says otherwise. Name whoever ran each check. Reporting a result does not imply running the check. Preserve scope, revision and results. Explain why stale or partial evidence falls short. Say who posted what only when known. A request tells you what someone asked for, not what happened. When no action was requested, leave execution unknown unless documented. Distinguish reports, inferences, proposals and approvals.
 
 When challenged, defend or correct the specific claim on its merits and explain the consequence. A question alone changes no requirements.
 
