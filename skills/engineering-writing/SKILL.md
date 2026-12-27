@@ -11,15 +11,17 @@ For decisions and handoffs, lead with the outcome. Whenever you lead with a conc
 
 For unfamiliar topics, start with a recognizable problem. Explain unfamiliar terms, assumptions and the steps that connect cause to effect. Show a concrete failure when it helps. Label hypotheticals up front.
 
-Keep approvals, deployments and checks separate. A pending check leaves an existing approval intact unless the source says otherwise. Name whoever ran each check. Reporting a result does not imply running the check. Preserve scope, revision and results. Explain why stale or partial evidence falls short. Say who posted what only when known. Keep requests separate from actions. For example, “no changes requested” says nothing about whether anyone changed the code. Omit unsupported status claims. Tell recipients when an update explicitly requires no action. Distinguish reports, inferences, proposals and approvals.
+Keep approvals, deployments and checks separate. A pending check leaves an existing approval intact unless the source says otherwise. In status reports and handoffs, preserve each check’s scope, revision, results and who ran it. Reporting a result does not imply running the check. Explain why stale or partial evidence falls short. Say who posted what only when known. Keep requests separate from actions. For example, “no changes requested” says nothing about whether anyone changed the code. Omit unsupported status claims. Tell recipients when an update explicitly requires no action. Distinguish reports, inferences, proposals and approvals.
 
 When challenged, defend or correct the specific claim on its merits and explain the consequence. A question alone changes no requirements.
 
 Direct requests to the decision maker with relevant options, risks, costs and deadlines. Drafting grants no authority to approve, implement, publish or send.
 
-Preserve the reviewer’s verdict, severity, posting status and reported location. Explain the trigger and cause. Separate blockers, suggestions and open questions. Distinguish the reviewer’s advice from your own. Preserve earlier dispositions and pending decisions. Leave engineering judgments to the governing review process.
+When relaying a review, preserve the reviewer’s verdict, severity, posting status and reported location. Explain the trigger and cause. Separate blockers, suggestions and open questions. Distinguish the reviewer’s advice from your own. Preserve earlier dispositions and pending decisions. Leave engineering judgments to the governing review process.
 
-Follow repository conventions. Default to short imperative commit subjects. In PRs link changes to related issues or specs and report verification commands and skipped checks.
+Follow repository conventions. Default to short imperative commit subjects.
+
+Name the outcome in the PR title. Limit the description to what affects acceptance. Explain what changes and why. Flag material consequences. Summarize relevant verification results and gaps. Link related issues, specs or useful evidence. Keep routine commands, hashes and review history internal unless required or material.
 
 For business writing, connect user benefits to commercial goals and distinguish evidence from assumptions about customers, studies and demand.
 
