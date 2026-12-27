@@ -1,0 +1,37 @@
+[
+  {
+    "id": "guide",
+    "category": "documentation",
+    "task": "Prepare the PR for the backup tutorial. Readers following step 3 get an unknown option error.",
+    "diff": "docs/backup.md\n- vault save --output archive.tar\n+ vault save --dest archive.tar",
+    "handoff": "docs/save 0da1943..c31db6a, /tmp/guide-14. Compared with vault save --help at head. --dest is the supported output flag. No changes to the CLI. No automated tests run. Link inventory unchanged, git diff --check clean, queue slot 4, internal task D-782."
+  },
+  {
+    "id": "bump",
+    "category": "dependency",
+    "task": "Write the catalog PR for the chart renderer update. Customers reported blank labels for negative values on PDF exports.",
+    "diff": "catalog.toml\n- renderer = { version = '1.7.2', rev = '859665191366bbad672f5aef884a382118e0b29c' }\n+ renderer = { version = '1.7.3', rev = 'c132877616bc2ab52fc6da1e00706a0fe34fbc5c' }",
+    "handoff": "Release receipt for renderer 1.7.3 published, includes fix for negative labels in PDFs. Initial worker note said awaiting publication. Fixture export of -12 shows label at head. Branch catalog/pdf, /tmp/bump5 88cd14e..c430697, reviewer approved, manifest formatting passed, tracker synced."
+  },
+  {
+    "id": "outage",
+    "category": "draft",
+    "task": "Draft the PR for reconnecting the notification stream after a network outage.",
+    "diff": "stream.py\n- return connect()\n+ return connect(resume=last_saved_offset)",
+    "handoff": "stream/offset /tmp/recover-7 b52df67..bec6a43. Previously reconnect skipped notifications received during the outage. Single disconnect now replays the gap. Initial smoke report all green. Final check on head only found duplicate delivery if disconnected again during replay. Reproduce with bin/stream-test --drop twice --during replay. That case passed on base. Formatting clean. Review round 2 scheduled. Keep draft."
+  },
+  {
+    "id": "rollout",
+    "category": "migration",
+    "task": "Update the PR for the invoice migration. The old description says the switch can be undone by toggling a flag.",
+    "diff": "convert.sql\n+ ALTER TABLE invoices ADD COLUMN amount_mills BIGINT\n+ UPDATE invoices SET amount_mills = amount_cents * 10",
+    "handoff": "Billing needs tenths of a cent for metered usage. export/mills f42a76a..a281cda /tmp/bills-2. Back up invoices and deploy the dual-format importer from #236 to every region before conversion. #236 merged, deployment incomplete. Enable mill writes after conversion. Once fractional cents are recorded, reverting to cents loses precision. Staging conversion passed with whole cents only. git status clean, work item B-15 moved to review."
+  },
+  {
+    "id": "option",
+    "category": "configuration",
+    "task": "Prepare the PR for cache cleanup. The support team keeps running out of disk space on offline laptops.",
+    "diff": "cache.py\n+ if config.get('purge_on_exit', False):\n+     remove_cached_maps()",
+    "handoff": "cache/exit /tmp/map-cache-6 378ad6b..261b2ba. With purge_on_exit enabled, quitting deletes all cached maps. Offline users then have no maps until they connect and download them again. Default keeps maps. Exit checks passed with flag on and omitted. Earlier proposal limited removal to stale tiles. git diff --check clean. Internal ticket MAP-90, owner assigned."
+  }
+]

@@ -8,6 +8,8 @@ import subprocess
 import sys
 import unittest
 
+from evals import pr_compare
+
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = "skills/engineering-writing/SKILL.md"
 
@@ -39,6 +41,25 @@ class PrComparisonTests(unittest.TestCase):
         self.assertIn("30", control)
         self.assertEqual(self.output(*args, "A"), base + "\n\n" + control)
         self.assertEqual(self.output(*args, "B"), local + "\n\n" + control)
+
+    def test_fresh_cases_match_private_keys_and_share_only_writer_evidence(self):
+        cases = json.loads((ROOT / "evals/pr-fresh.json").read_text())
+        keys = json.loads((ROOT / "evals/pr-fresh-acceptance.json").read_text())["cases"]
+        expected = ["guide", "bump", "outage", "rollout", "option"]
+        self.assertCountEqual([case["id"] for case in cases], expected)
+        self.assertCountEqual([key["id"] for key in keys], expected)
+        baseline = subprocess.check_output(["git", "show", f"d492c9b:{SKILL}"], cwd=ROOT, text=True).strip()
+        local = (ROOT / SKILL).read_text().strip()
+        for case in cases:
+            with self.subTest(case=case["id"]):
+                prompts = {arm: pr_compare.prompt(case, arm, "standalone").decode() for arm in "ABC"}
+                evidence = f"{case['task']}\n\nDiff excerpt\n{case['diff']}\n\nHandoff\n{case['handoff']}\n"
+                self.assertTrue(prompts["C"].endswith(evidence))
+                self.assertEqual(prompts["A"], baseline + "\n\n" + prompts["C"])
+                self.assertEqual(prompts["B"], local + "\n\n" + prompts["C"])
+                for key in keys:
+                    self.assertNotIn(key["question"], prompts["C"])
+                    self.assertNotIn(key["expected"], prompts["C"])
 
     def test_combined_requires_both_pins_even_without_writing_skill(self):
         args = ("--prompt", "--case", "retry", "--condition", "C")

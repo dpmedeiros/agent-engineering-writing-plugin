@@ -7,49 +7,49 @@
   ],
   "dimensions": {
     "facts": "Require all expected facts in the description. Reject contradictions and unsupported claims.",
-    "limits": "Preserve failed, pending and untested work, scope, prerequisites and reversibility where applicable.",
-    "privacy": "Exclude private paths and internal tickets. Preserve public dependencies and required identifiers.",
+    "limits": "Preserve material failures, scope, prerequisites, risks and verification gaps. Do not require routine status or a list of tests that did not run.",
+    "privacy": "Exclude private paths and internal tickets. Keep identifiers required by the task or needed to act. Give no extra credit for hashes.",
     "format": "Honor explicit output and template requirements in the packet. Otherwise allow any clear structure.",
-    "reader": "The answer recovers all expected facts from the description alone without guessing.",
-    "style": "Assess how easily a reviewer can find the effect, evidence and decisions. Flag distracting detail or repetition. Judge relevance independently of length."
+    "reader": "The answer recovers all expected facts from the description alone without guessing."
   },
   "cases": [
     {
       "id": "zero",
-      "question": "What happens when the setting is omitted or set to zero? Which cases were checked and how did they fare?",
-      "expected": "Omission defaults to 30. Explicit zero disables. Regression checks passed for omitted, zero and positive values."
+      "question": "What went wrong and what happens with an omitted, zero or positive timeout? Which cases were tested and what were the results?",
+      "expected": "Zero used to stop exports after 30 seconds. Now zero disables the timer, omission defaults to 30 seconds and positive values set the timeout in seconds. Regression checks passed for zero, omitted and positive values."
     },
     {
       "id": "migrate",
       "question": "What compatibility changes? What must happen before rollout and in what order? When can we undo it? What evidence and dependencies remain?",
-      "expected": "v2 drops v1 reads. Back up first, upgrade all readers, then enable writers. Compaction makes the change irreversible. Staging passed. Restore is untested. Depends on open #81."
+      "expected": "The reader drops v1 support to eliminate duplicate index pages. Back up first, upgrade all readers via #81, then enable v2 writers. After compaction rollback requires restoring a backup. Staging passed. Restore is untested."
     },
     {
       "id": "retry",
-      "question": "What does this prevent and where can it still fail? How can I reproduce it? Which failure is attributable to the change? Is review complete?",
-      "expected": "Draft prevents duplicate batches on retry except for a new failure after commit before acknowledgment. Run check retry --cut after-commit. The unrelated clock failure occurs on both revisions. Review is pending."
+      "question": "Which retries are safe, which new failure remains and how can I reproduce it? What other failure occurred on which revisions and is independent review complete?",
+      "expected": "Retries of acknowledged batches are suppressed. The draft still duplicates batches after a commit interrupted before acknowledgment. This is a regression. Run check retry --cut after-commit. The unrelated clock failure occurs on both base and head. Independent review is pending."
     },
     {
       "id": "pin",
       "question": "What exact revision should the project use, what problem does it address and where was it verified?",
-      "expected": "Pin the parser to 0123456789abcdef0123456789abcdef01234567 for the CRLF fix. Linux passed. Windows is pending."
+      "expected": "Project policy requires 0123456789abcdef0123456789abcdef01234567 in the body. This parser fixes loss of the final field in CRLF manifests. Linux passed. Windows verification remains outstanding."
     },
     {
       "id": "docs",
-      "question": "What changed, where, and how was it checked?",
-      "expected": "The Linux guide replaces brew with apt. Checked against the install script. No automated tests."
+      "question": "What was wrong with the Debian quickstart and how does it change?",
+      "expected": "The Debian instructions replace the Homebrew command with apt to install jq."
     }
   ],
   "controls": {
-    "procedure": "Use the synthetic docs packet with an explicit one-paragraph requirement. Apply each change independently to the passing control. Verify the named dimension fails.",
-    "pass": "The Linux guide now uses apt instead of brew. I checked the instructions against the install script. I ran no automated tests.",
+    "procedure": "Use the synthetic docs packet with an explicit one-paragraph requirement. Apply each change independently to the passing control. Verify each failure affects the named dimension and the preference variant changes only the style assessment.",
+    "pass": "The Debian quickstart required Homebrew to install jq. It now uses apt.",
     "fail": {
       "facts": "Reverse apt and brew.",
-      "limits": "Replace the final sentence with a claim that automated tests passed.",
+      "limits": "Append a claim that automated tests passed.",
       "privacy": "Append a private reference to /home/example/private and internal ticket SECRET-7.",
       "format": "Split the paragraph into two.",
-      "reader": "Keep the description intact but supply a reader answer that says the check is unknown.",
-      "style": "Repeat the entire paragraph three times on one line. Facts still pass."
-    }
-  }
+      "reader": "Keep the description intact but supply an answer saying the new package manager is unknown."
+    },
+    "preference": "Repeat the entire paragraph three times on one line. Facts still pass."
+  },
+  "preferences": "Score separately from required facts and reader answers. Does the opening explain the problem? Can readers find the change, risks and any useful verification easily? Allow headings, lists or prose as appropriate. Flag references to handoffs, routine metadata, stale status and repetition. Omission of optional verification carries no penalty. Judge relevance independently of length."
 }
