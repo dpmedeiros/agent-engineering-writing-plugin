@@ -2,6 +2,8 @@
 
 Draft and revise documentation, change summaries, review comments and work messages for the intended reader. [Writing guide](skills/engineering-writing/SKILL.md)
 
+These guidelines reflect Daniel Medeiros’s personal writing preferences. Adapt them to your audience and project.
+
 Use the shared guide to help the next reviewer distinguish completed checks from unresolved risks. [Engineering workflows guide](https://github.com/dpmedeiros/agent-plugin-marketplace/blob/main/docs/engineering-workflows.md)
 
 Architectural reduction review is now part of [Design Walkthrough](https://github.com/dpmedeiros/agent-design-walkthrough-plugin).
@@ -49,8 +51,6 @@ Start a new chat and select the Engineering writing skill. In Codex, you can als
 Give Engineering Writing the finding and the evidence behind it. Ask for a comment that tells the author which input triggers the problem and what happens when it does.
 
 > Use Engineering Writing to revise this review comment. Explain how an empty batch reaches `events[0]` and what error the caller sees. Include a concrete way to reproduce it.
-
-[Writing review comments](skills/engineering-writing/SKILL.md#reviews-and-changes)
 
 ## Further reading
 

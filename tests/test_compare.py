@@ -146,9 +146,15 @@ class PackagingTests(unittest.TestCase):
     def test_standalone_skill_resolves_local_links_and_fragments(self):
         base = ROOT / SKILL
         for source in base.rglob("*.md"):
-            for target in re.findall(r"\]\(([^)\s]+)\)", source.read_text()):
-                with self.subTest(source=source.name, target=target):
-                    self.check_link(base, source, target)
+            self.check_document_links(base, source)
+
+    def test_repository_readme_resolves_local_links_and_fragments(self):
+        self.check_document_links(ROOT, ROOT / "README.md")
+
+    def check_document_links(self, base, source):
+        for target in re.findall(r"\]\(([^)\s]+)\)", source.read_text()):
+            with self.subTest(source=source.name, target=target):
+                self.check_link(base, source, target)
 
     def check_link(self, base, source, target):
         link = urlsplit(target)
