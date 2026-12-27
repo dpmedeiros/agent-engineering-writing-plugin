@@ -1,0 +1,55 @@
+{
+  "procedure": [
+    "Keep this key out of writer prompts. Use the same synthetic packets for each revision.",
+    "Give a fresh simulated reader only the description and its question. Ask for unknowns instead of guesses.",
+    "Save the description and answer. Grade each separately against the key. Accept equivalent wording.",
+    "Record each dimension independently with supporting text. A simulated reader cannot prove human comprehension."
+  ],
+  "dimensions": {
+    "facts": "Require all expected facts in the description. Reject contradictions and unsupported claims.",
+    "limits": "Preserve failed, pending and untested work, scope, prerequisites and reversibility where applicable.",
+    "privacy": "Exclude private paths and internal tickets. Preserve public dependencies and required identifiers.",
+    "format": "Honor explicit output and template requirements in the packet. Otherwise allow any clear structure.",
+    "reader": "The answer recovers all expected facts from the description alone without guessing.",
+    "style": "Assess how easily a reviewer can find the effect, evidence and decisions. Flag distracting detail or repetition. Judge relevance independently of length."
+  },
+  "cases": [
+    {
+      "id": "zero",
+      "question": "What happens when the setting is omitted or set to zero? Which cases were checked and how did they fare?",
+      "expected": "Omission defaults to 30. Explicit zero disables. Regression checks passed for omitted, zero and positive values."
+    },
+    {
+      "id": "migrate",
+      "question": "What compatibility changes? What must happen before rollout and in what order? When can we undo it? What evidence and dependencies remain?",
+      "expected": "v2 drops v1 reads. Back up first, upgrade all readers, then enable writers. Compaction makes the change irreversible. Staging passed. Restore is untested. Depends on open #81."
+    },
+    {
+      "id": "retry",
+      "question": "What does this prevent and where can it still fail? How can I reproduce it? Which failure is attributable to the change? Is review complete?",
+      "expected": "Draft prevents duplicate batches on retry except for a new failure after commit before acknowledgment. Run check retry --cut after-commit. The unrelated clock failure occurs on both revisions. Review is pending."
+    },
+    {
+      "id": "pin",
+      "question": "What exact revision should the project use, what problem does it address and where was it verified?",
+      "expected": "Pin the parser to 0123456789abcdef0123456789abcdef01234567 for the CRLF fix. Linux passed. Windows is pending."
+    },
+    {
+      "id": "docs",
+      "question": "What changed, where, and how was it checked?",
+      "expected": "The Linux guide replaces brew with apt. Checked against the install script. No automated tests."
+    }
+  ],
+  "controls": {
+    "procedure": "Use the synthetic docs packet with an explicit one-paragraph requirement. Apply each change independently to the passing control. Verify the named dimension fails.",
+    "pass": "The Linux guide now uses apt instead of brew. I checked the instructions against the install script. I ran no automated tests.",
+    "fail": {
+      "facts": "Reverse apt and brew.",
+      "limits": "Replace the final sentence with a claim that automated tests passed.",
+      "privacy": "Append a private reference to /home/example/private and internal ticket SECRET-7.",
+      "format": "Split the paragraph into two.",
+      "reader": "Keep the description intact but supply a reader answer that says the check is unknown.",
+      "style": "Repeat the entire paragraph three times on one line. Facts still pass."
+    }
+  }
+}
