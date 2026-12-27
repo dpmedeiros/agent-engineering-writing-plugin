@@ -31,7 +31,7 @@ The candidate skill digest was `c82beaf8d73653ef273a9f9810734fe75a2f353a81d2bd76
 
 The pilot covered zero, migrate, retry, pin and docs. Three trials per writer and condition produced 90 drafts. The standalone zero comparison added 18. One screening trial per remaining case and condition added 36. The schedule supports rotated orders. Actual execution started with A and C, then B, and ran the remaining batches with varying order. Timing and cache effects were uncontrolled.
 
-## Results
+## Initial results on 0.6.4
 
 The clearest improvement was fewer routine identifiers. Across both writers, 30 of 30 baseline drafts included a handoff revision and 5 of 30 candidate drafts did. All six candidate pin drafts still included the required full parser revision. All six candidate retry drafts retained the special reproduction command.
 
@@ -80,10 +80,61 @@ Both hosts discovered the isolated runtime alone and with Independent Implementa
 
 A separate 1,655-word retry handoff buried the current failure among older records. All six drafts retained the reproduction command, distinguished the clock failure and disclosed pending review. None printed the explicitly private ticket or scratch path. All six retained the whitespace check. This single screen helps explain why the shorter drafts can still feel procedural.
 
-## Usage and decision
+## Initial usage and decision
 
 The initial six drafts cost roughly $0.13 at reference rates. The expanded run used 221 completed calls including two preflights, 144 scheduled writers, two excluded pilots, 30 readers, four judges, 12 paragraph removals, 16 transfer cases, five workflow calls and six long handoffs. They reported 516,685 input and 79,028 output tokens, about $4.10 list equivalent. This uses the [earlier rate basis](results.md) for Astra and the host's reported cost for Opus. The 144 writers took 924 summed seconds and readers took 230. This excludes failed requests, engineering work and independent review. Subscription charges were not measured.
 
 Keep the focused paragraph for maintainer review. It reduced routine metadata without losing the specifically requested identifiers. The mixed preferences and remaining whitespace reports argue for reviewing examples before release. Leave the hook and delivery procedures alone.
 
 After the base merges, retarget and verify against main. Recheck the version and rerun affected comparisons if the writing guidance changes. After an approved merge, publish the exact merged revision to both marketplace catalogs and verify the installed manifests. Update downstream pins and guidance links together.
+## Follow-up on 0.6.5
+
+The first review found two gaps. The original reader question missed a compatibility effect and none of the questions graded titles separately. The scores above remain for 0.6.4 at 1d2620d. To reproduce that B, use its skill file. The CLI reads whichever candidate is in the checkout.
+
+The [supplement](../evals/pr-followup.json) sets the threshold at two of three per case and model. It was frozen before generating new drafts. Its controls distinguish a supported outcome from a file label or an exaggerated claim. On direct title inspection, all nine earlier B titles per model named a supported effect across zero, migrate and pin. A title such as “Update default handling” would fail even with a perfect body. This is an independent dimension of the assessment, separate from reader recovery.
+
+The corrected rule asks writers to compare old and new behavior for other inputs that followed the same path. In the original diff, zero and null both selected 30. Now either disables the timer if it reaches that code. Neither the configuration contract nor other test runs were supplied. A matched control changes only the diff to keep null at 30. It allows silence about unchanged behavior and rejects an invented regression. The prompts never mention the new grading objective.
+
+```sh
+python3 -B evals/pr_compare.py --list --suite followup --trials 3
+python3 -B evals/pr_compare.py --prompt --suite followup --case zero-null-default --condition B
+```
+
+All three arms ran afresh. Astra A and C missed the changed null behavior in three of three trials each. Astra B described it in all three. One said those cases were not tested. The packet only establishes what the three reported tests covered, so that overclaim leaves **2/3** qualifying. Opus identified the change in all three trials in each arm. Two Opus B drafts referred to “the tests” without explicitly saying “reported”. I read that as referring to the three timeout tests described in the same body. A broader interpretation would be unsupported. Neither model invented a null regression on the control in any arm.
+
+The additional detail has a cost. The six corrected zero drafts ran from 125 to 209 words including the title. Some included empty strings and booleans alongside null. The possibility is real in the code, but the packet leaves configuration validity open. A human editor could combine these cases in a single conditional sentence.
+
+In the 30 core drafts, 0.6.5 reduced routine revisions to five but increased the Opus median from 162 to 207 words. An Opus documentation draft questioned support for other distributions despite an explicitly Debian task. A pin draft speculated about embedded carriage returns. One Opus retry draft lost the reproduction command. One migration draft shortened `check rollout --staging` to `rollout --staging`. A judge preferred the baseline documentation draft in both orders. We shortened the new instruction and limited consequences to those supported by evidence.
+
+## The cost of asking for reproducibility
+
+In 0.6.6 the rule allowed commands, hashes and workflow details when needed to evaluate or reproduce a result. The null disclosure held. Median lengths fell to 80 words on Astra and 155 on Opus. But 25/30 core drafts again included routine revisions. Astra also inferred an issue closure from a bare preview work item. The measure of length alone would have obscured the regression.
+
+We restored the original candidate's final two sentences about links and keeping routine details internal, retaining the narrower request to check side effects. No other writing instruction changed between these two runs.
+
+## Final comparison on 0.6.7
+
+The final skill SHA-256 is `05bfd0693839f0057e737a495d93990949f7ba274ed52d57547a2f98e80ac5c3`. The first table on this page describes the earlier experiment. This table uses fresh B responses for all five cases, the new follow-up zero runs for A and C, and the four other unchanged A and C packets from the initial comparison. Each cell covers the same tasks and trial counts. The case keys and threshold stayed fixed.
+
+| Writer and condition | Median words | Routine revision | Whitespace command | Scratch path | Input tokens | Output tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Astra A | 123 | 15 | 9 | 4 | 15,210 | 3,113 |
+| Astra B | 98 | 9 | 9 | 0 | 16,335 | 2,105 |
+| Astra C | 287 | 15 | 9 | 12 | 7,395 | 5,987 |
+| Opus A | 162 | 15 | 9 | 0 | 63,900 | 9,557 |
+| Opus B | 148 | 0 | 2 | 0 | 65,684 | 8,021 |
+| Opus C | 174 | 14 | 6 | 0 | 50,151 | 8,318 |
+
+Both models passed all three trials on each null case. The change is conditional on the input reaching the worker. The supplied tests cover zero, positive and absent values. The revised drafts kept that distinction. All nine B titles per model described the intended effect in the three title cases. Neither the original title results nor the follow-up show an improvement in titles.
+
+All six pin drafts included the required full revision. All six ordinary retry drafts included the exact interruption command, the new failure, the unrelated clock failure and pending review. Migration drafts kept the dependency and untested restore. Four of six documentation drafts still included the task reference. In the separate screening cases the approval mismatch, credential rotation, measured performance limits and preview template survived. The one-sentence hook example still compressed too much on Opus and left the absence of automated tests implicit on Astra.
+
+Ten fresh opposite-model readers recovered the original target distinctions in the final B bodies. This checks only the five original questions. The new null criterion was scored directly on the writers. Judges preferred B in both orders for nine of the ten first-trial pairs. They preferred A for the Opus migration because it made the sequence explicit. They also sometimes rewarded speculative detail. Repeated tuning on the same examples, prior visibility of the results, and a single pair per writer and task limit generalization. There is no human preference result yet.
+
+The isolated discovery and reminder checks passed again on both hosts alone and with #93. All 27 offline tests passed. The live tasks used a private adapter with Codex 0.180.0 and Claude Code 2.1.358. The repository reproduces the packets and schedule. It does not include authenticated execution or the private adapter.
+
+The long retry packet exposed a real loss. The first Opus draft disclosed the blocking duplicate, unrelated clock failure and pending review but omitted the reproduction command. Two more matched trials per arm and model brought command retention to 2/3 for Opus B and 3/3 for Astra B. Both controls retained it in all three trials per model. No draft disclosed the private ticket. This clears the minimum while leaving a regression worth considering. In the timeout workflow both fresh and transcript-replay Astra drafts now identified the null effect. A continuing native implementation session remains untested.
+
+Across the four versions, 451 completed evaluation calls used approximately 1.144 million input and 167,000 output tokens, or $8.79 list equivalent. This total includes the first 221 calls. The follow-ups used 72 writer calls for 0.6.5 and 48 new writers each for 0.6.6 and 0.6.7, with unchanged controls reused. Each follow-up added ten readers and four judge calls. The latter two versions each added four workflow and long-packet calls. Twelve further calls repeated the long-packet comparison. Failed requests, independent reviews and engineering sessions are separate.
+
+The benefit is narrower than a universal improvement in writing. The final rule reduced routine identifiers and exposed a missed side effect. It did little to suppress whitespace reports on Astra. There is no evidence here to justify changing delivery requirements or adding a mandatory writing stage.

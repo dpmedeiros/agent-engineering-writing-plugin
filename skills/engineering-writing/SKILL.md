@@ -21,7 +21,7 @@ When relaying a review, preserve the reviewer’s verdict, severity, posting sta
 
 Follow repository conventions. Default to short imperative commit subjects.
 
-Name the outcome in the PR title. Limit the description to what affects acceptance. Explain what changes and why. Flag material consequences. Summarize relevant verification results and gaps. Link related issues, specs or useful evidence. Keep routine commands, hashes and review history internal unless required or material.
+Name the outcome in the PR title. Give reviewers just enough to decide. Explain what changes and why. Check the diff for side effects on other inputs to the changed code. Report material consequences the evidence supports. Summarize relevant results and gaps without assuming unreported checks were skipped. Link related issues, specs or useful evidence. Keep routine commands, hashes and review history internal unless required or material.
 
 For business writing, connect user benefits to commercial goals and distinguish evidence from assumptions about customers, studies and demand.
 
