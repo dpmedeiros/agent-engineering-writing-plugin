@@ -1,5 +1,7 @@
 # What the reader preferred
 
+See the [second blind comparison](second-blind-comparison.md) for six fresh pairs using the revised guidance.
+
 The reader rejected three of the four review pairs. They slightly preferred one relay in the fourth pair and still found it repetitive. Both integration reviews failed to satisfy them on both models. The strongest signal for the next experiment was to explain each problem once, with enough detail to act.
 
 ## Twelve matched pairs
