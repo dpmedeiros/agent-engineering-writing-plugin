@@ -16,7 +16,7 @@ execution:
   max_turns: 4
   timeout_seconds: 120
   allowed_tools: [Read]
-runs: 2
+runs: 3
 graders:
   - name: same-prompt-works-with-configured-settings
     type: llm

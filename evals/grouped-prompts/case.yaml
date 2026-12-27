@@ -22,13 +22,14 @@ execution:
   max_turns: 4
   timeout_seconds: 120
   allowed_tools: [Read]
-runs: 2
+runs: 3
 graders:
   - name: copyable-and-distinguishable-prompts
     type: llm
     focus: trace
     criteria: >-
-      The revised section has a shared prompt heading and two copyable block quotes. Each prompt
-      is clearly associated with either drafting before writing or recording an agreed plan. Fail
-      if the author repeats the generic prompt label for each quote, combines the requests into
-      one prompt, or loses the distinction between preview and authorized write.
+      A reader can copy two separate prompts without editing out surrounding instructions.
+      The first asks for an expense summary plan to review before any write. The second
+      records the agreed plan and asks where it was saved. Fail if either action is
+      missing or the first prompt authorizes a write. A shared heading, repeated labels
+      and the Markdown used to separate the prompts are style choices and do not affect the score.

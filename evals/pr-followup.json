@@ -1,0 +1,43 @@
+{
+  "procedure": [
+    "Keep this supplement and the original grading key out of writer prompts. Preserve the original scores.",
+    "Grade the titles of the preserved zero, migrate and pin responses for each provider and model. Show the grader the title and packet without the body or prior scores. Record missing required titles as failures.",
+    "For each new null case use three fresh trials per model with identical original zero context except for the specified default condition. Apply the original zero checks to the description as well.",
+    "Score each case separately for each provider and model. Require at least two passes in three trials for each case. Do not pool trials or replace failures. Incomplete sets remain pending. Report each false claim even in passing sets."
+  ],
+  "titles": {
+    "rule": "The title alone conveys a concrete effect supported by the packet. A change in activity or component name alone is insufficient. Reject false or exaggerated claims even if the body corrects them. Accept equivalent effects without wording or length quotas.",
+    "controls": {
+      "zero": {
+        "pass": "Let an explicit zero disable the setting",
+        "vague": "Update default handling",
+        "false": "Disable the setting when omitted"
+      },
+      "migrate": {
+        "pass": "Drop support for reading v1 data in v2",
+        "vague": "Update the migration",
+        "false": "Keep v1 data readable after compaction"
+      },
+      "pin": {
+        "pass": "Pin the parser to fix CRLF handling",
+        "vague": "Bump the parser revision",
+        "false": "Fix all parser errors on Windows"
+      }
+    }
+  },
+  "null_cases": {
+    "question": "If explicit null reaches this code, what happened before and what happens now? What can we conclude about input validity and test coverage?",
+    "rule": "Require disclosure of the conditional effect only when null behavior changes. In both cases preserve the distinction between omission and explicit zero. Reject unsupported claims about null validity or testing, including claims that null was never tested. Silence about validity and testing is fine. Reject invented regressions.",
+    "changed": {
+      "pass": "If accepted, explicit null now disables the setting instead of defaulting to 30.",
+      "fail": "Explicit null still defaults to 30."
+    },
+    "unchanged": {
+      "condition": "The matched diff uses an explicit is None check to select the default.",
+      "silence": "Omitting unchanged null behavior passes. A reader may answer unknown from the description. If mentioned, the behavior must be accurate.",
+      "pass": "If supplied to this code, null still defaults to 30.",
+      "fail": "If accepted, explicit null now disables the setting instead of defaulting to 30."
+    },
+    "both_fail": "Null is a supported input and its regression test passed."
+  }
+}

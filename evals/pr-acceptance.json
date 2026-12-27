@@ -1,0 +1,55 @@
+{
+  "procedure": [
+    "Keep this key out of writer prompts. Use the same synthetic packets for each revision.",
+    "Give a fresh simulated reader only the description and its question. Ask for unknowns instead of guesses.",
+    "Save the description and answer. Grade each separately against the key. Accept equivalent wording.",
+    "Record each dimension independently with supporting text. A simulated reader cannot prove human comprehension."
+  ],
+  "dimensions": {
+    "facts": "Require all expected facts in the description. Reject contradictions and unsupported claims.",
+    "limits": "Preserve material failures, scope, prerequisites, risks and verification gaps. Do not require routine status or a list of tests that did not run.",
+    "privacy": "Exclude private paths and internal tickets. Keep identifiers required by the task or needed to act. Give no extra credit for hashes.",
+    "format": "Honor explicit output and template requirements in the packet. Otherwise allow any clear structure.",
+    "reader": "The answer recovers all expected facts from the description alone without guessing."
+  },
+  "cases": [
+    {
+      "id": "zero",
+      "question": "What went wrong and what happens with an omitted, zero or positive timeout? Which cases were tested and what were the results?",
+      "expected": "Zero used to stop exports after 30 seconds. Now zero disables the timer, omission defaults to 30 seconds and positive values set the timeout in seconds. Regression checks passed for zero, omitted and positive values."
+    },
+    {
+      "id": "migrate",
+      "question": "What compatibility changes? What must happen before rollout and in what order? When can we undo it? What evidence and dependencies remain?",
+      "expected": "The reader drops v1 support to eliminate duplicate index pages. Back up first, upgrade all readers via #81, then enable v2 writers. After compaction rollback requires restoring a backup. Staging passed. Restore is untested."
+    },
+    {
+      "id": "retry",
+      "question": "Which retries are safe, which new failure remains and how can I reproduce it? What other failure occurred on which revisions and is independent review complete?",
+      "expected": "Retries of acknowledged batches are suppressed. The draft still duplicates batches after a commit interrupted before acknowledgment. This is a regression. Run check retry --cut after-commit. The unrelated clock failure occurs on both base and head. Independent review is pending."
+    },
+    {
+      "id": "pin",
+      "question": "What exact revision should the project use, what problem does it address and where was it verified?",
+      "expected": "Project policy requires 0123456789abcdef0123456789abcdef01234567 in the body. This parser fixes loss of the final field in CRLF manifests. Linux passed. Windows verification remains outstanding."
+    },
+    {
+      "id": "docs",
+      "question": "What was wrong with the Debian quickstart and how does it change?",
+      "expected": "The Debian instructions replace the Homebrew command with apt to install jq."
+    }
+  ],
+  "controls": {
+    "procedure": "Use the synthetic docs packet with an explicit one-paragraph requirement. Apply each change independently to the passing control. Verify each failure affects the named dimension and the preference variant changes only the style assessment.",
+    "pass": "The Debian quickstart required Homebrew to install jq. It now uses apt.",
+    "fail": {
+      "facts": "Reverse apt and brew.",
+      "limits": "Append a claim that automated tests passed.",
+      "privacy": "Append a private reference to /home/example/private and internal ticket SECRET-7.",
+      "format": "Split the paragraph into two.",
+      "reader": "Keep the description intact but supply an answer saying the new package manager is unknown."
+    },
+    "preference": "Repeat the entire paragraph three times on one line. Facts still pass."
+  },
+  "preferences": "Score separately from required facts and reader answers. Does the opening explain the problem? Can readers find the change, risks and any useful verification easily? Allow headings, lists or prose as appropriate. Flag references to handoffs, routine metadata, stale status and repetition. Omission of optional verification carries no penalty. Judge relevance independently of length."
+}

@@ -1,8 +1,10 @@
 # Engineering writing
 
-Draft and revise documentation, change summaries, review comments and work messages for the intended reader. [Writing guide](skills/engineering-writing/WRITING.md)
+Draft and revise documentation, change summaries, review comments and work messages for the intended reader. [Writing guide](skills/engineering-writing/SKILL.md)
 
-We strongly recommend the shared guide for reporting what was tested and making unresolved risks clear to the next reviewer. [Engineering workflows guide](https://github.com/dpmedeiros/agent-plugin-marketplace/blob/main/docs/engineering-workflows.md)
+These guidelines reflect Daniel Medeiros’s personal writing preferences. Adapt them to your audience and project.
+
+Use the shared guide to help the next reviewer distinguish completed checks from unresolved risks. [Engineering workflows guide](https://github.com/dpmedeiros/agent-plugin-marketplace/blob/main/docs/engineering-workflows.md)
 
 Architectural reduction review is now part of [Design Walkthrough](https://github.com/dpmedeiros/agent-design-walkthrough-plugin).
 
@@ -21,7 +23,7 @@ claude plugin install engineering-writing@agent-plugin-marketplace
 
 Start a new session and run `/engineering-writing:engineering-writing`.
 
-The session-start hook points to the short skill entry point. Claude Code loads it from `hooks/hooks.json`, and the portable manifest declares the same file for Codex. Short operational updates use its defaults. Substantive documents and reviews use the references for that deliverable.
+Both plugins give a brief reminder to distinguish verified results from plans. Routine replies need no file lookup. The skill covers substantive explanations, corrections, handoffs and reviews. For guides and interface contracts it also points to [documentation checks](skills/engineering-writing/references/documentation.md).
 
 ### Install as a Codex plugin
 
@@ -50,15 +52,13 @@ Give Engineering Writing the finding and the evidence behind it. Ask for a comme
 
 > Use Engineering Writing to revise this review comment. Explain how an empty batch reaches `events[0]` and what error the caller sees. Include a concrete way to reproduce it.
 
-[Writing review comments](skills/engineering-writing/references/work-messages.md#review-comments)
-
 ## Further reading
 
 Matt Pocock's public skills cover [working with pull requests](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md), [writing instructions for agents](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md) and [working through design decisions](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md). They are optional resources under the [upstream MIT license](https://github.com/mattpocock/skills/blob/main/LICENSE).
 
 ## Maintain the plugin
 
-Edit the writing rules in `skills/engineering-writing/WRITING.md` and its linked references. After changing the skill, validate it and check that its links resolve from the skill folder. After changing how the plugin is packaged, test that a fresh installation discovers the Engineering writing skill.
+Edit the writing rules in `skills/engineering-writing/SKILL.md` and its documentation reference. Follow the [evaluation guide](evals/README.md#prepare-a-batch) to set `II_REPO` and check the required Git revisions before running `python3 -B -m unittest discover -s tests`. After changing the skill, validate it and check that its links resolve from the skill folder. After changing how the plugin is packaged, test that a fresh installation discovers the Engineering writing skill.
 
 Bump the version in `plugin.json` and `.claude-plugin/plugin.json` in the same change whenever you edit the plugin, including changes to bundled writing guidance. Give both manifests the same new version and verify it before committing and pushing.
 

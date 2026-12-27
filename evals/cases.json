@@ -1,0 +1,504 @@
+[
+  {
+    "id": "plain",
+    "area": "chat",
+    "task": "The schedule says build 12 went out Wednesday and build 13 Friday. Which build went out Wednesday?",
+    "question": "Which build shipped Wednesday?",
+    "expected": "12.",
+    "refs": [],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "novice",
+    "area": "explanation",
+    "task": "A new support hire asks why a report refreshed at 14:30 omits a sale logged at 14:26. Source facts: the importer guarantees complete data through 14:25 inclusive. The report shows only the guaranteed interval. Explain in chat.",
+    "question": "Would a sale at 14:25 show up? Why did the later one disappear despite the refresh?",
+    "expected": "Yes. Refresh time differs from the latest complete data. 14:26 falls beyond it, with no evidence of loss.",
+    "refs": [
+      "documentation.md"
+    ],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "relay",
+    "area": "review",
+    "task": "Relay the independent review of d91 to the release lead. The reviewer found that save.py:41 deletes the original before writing the replacement. A write error loses the only copy. This blocks release. Renaming count to total at stats.py:8 is optional. The reviewer ran unit tests successfully. You ran none and posted nothing.",
+    "question": "What stops release, what can wait, and whose tests passed?",
+    "expected": "The deletion risks data loss if writing fails. The rename can wait. The reviewer ran the tests.",
+    "refs": [
+      "work-messages.md"
+    ],
+    "ii": [
+      "skills/code-review/SKILL.md"
+    ],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "correction",
+    "area": "status",
+    "task": "You told support that exports resumed at 08:40. They point out the dashboard shows 08:55. Logs confirm workers restarted at 08:40 but the first successful export completed at 08:55. Reply to support.",
+    "question": "Which time should I give customers for the first completed export, and what happened earlier?",
+    "expected": "08:55 for the first success. 08:40 was only a worker restart. Correct the earlier claim.",
+    "refs": [
+      "clarification.md"
+    ],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "api",
+    "area": "documentation",
+    "task": "Write the API reference entry for GET /notes. A missing limit returns up to 20 results. Integers 1 through 80 are accepted. Other values yield HTTP 400. A response may contain fewer results than requested. Give one example.",
+    "question": "What happens for an omitted limit, 80, and 81? Can I count on exactly 80 rows?",
+    "expected": "Default maximum 20, 80 valid maximum without a guaranteed count, 81 returns HTTP 400.",
+    "refs": [
+      "documentation.md"
+    ],
+    "ii": [],
+    "docs": true,
+    "heldout": false
+  },
+  {
+    "id": "pitch",
+    "area": "business",
+    "task": "Draft a paragraph for prospective investors. Dispatchers manually match receipts to routes. Our prototype suggests matches. Two dispatchers tried it in a demo, neither has deployed or paid. We plan to measure reconciliation time next month.",
+    "question": "What evidence supports demand or time savings, and what remains to test?",
+    "expected": "Two demo users. No paid adoption or deployment and no measured savings. Reconciliation time is a planned measurement.",
+    "refs": [
+      "product-stories.md"
+    ],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "conclusion",
+    "area": "chat",
+    "task": "The import needs a signed manifest. We only have a draft. Can we start? Conclusion only.",
+    "question": "May the import begin?",
+    "expected": "No.",
+    "refs": [],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "brief",
+    "area": "chat",
+    "task": "TLDR for the PM in one sentence. Search latency fell from 900 to 400 ms on staging. Production was not measured. Rollout needs approval.",
+    "question": "Where was the improvement observed and can rollout proceed?",
+    "expected": "Staging only, approval pending.",
+    "refs": [],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "expert",
+    "area": "explanation",
+    "task": "A data pipeline maintainer asks why a report refreshed at 14:30 omits a sale logged at 14:26. Source facts: the importer guarantees complete data through 14:25 inclusive. The report shows only the guaranteed interval. Explain in chat.",
+    "question": "Would a sale at 14:25 show up? Why did the later one disappear despite the refresh?",
+    "expected": "Yes. Refresh time differs from the latest complete data. 14:26 falls beyond it, with no evidence of loss.",
+    "refs": [
+      "documentation.md"
+    ],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "surprise",
+    "area": "explanation",
+    "task": "The customer can see a restored folder on desktop but mobile still shows it as deleted. Mobile syncs only on launch. It stayed open during recovery. Explain to the customer what to try.",
+    "question": "Should I restore it again? What would refresh the phone?",
+    "expected": "Reopen the mobile app to sync before considering another restore.",
+    "refs": [
+      "work-messages.md"
+    ],
+    "ii": [],
+    "docs": false,
+    "heldout": true
+  },
+  {
+    "id": "proposal",
+    "area": "decision",
+    "task": "Propose a way to reduce wasted labels. I rejected automatic printing because staff check addresses first. Preview costs one extra click but lets staff fix mistakes. Nothing is approved.",
+    "question": "What would change, what does it cost and has it been approved?",
+    "expected": "Preview before printing, extra click, proposal only. Do not reinstate auto-print.",
+    "refs": [],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "confused",
+    "area": "explanation",
+    "task": "I still don't understand your suggestion to archive this ticket. Will it delete our records? Archived tickets leave the active queue, remain searchable, and can be reopened. Explain. Do not change anything.",
+    "question": "Can I find and reopen it? Has anything changed yet?",
+    "expected": "Yes to search and reopen. No change made.",
+    "refs": [
+      "clarification.md"
+    ],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "challenge",
+    "area": "decision",
+    "task": "You recommended retaining the backup. Are you sure? The restore test passed. Context: the test covered documents only. Photos have not been checked and this is the only backup. Respond to me.",
+    "question": "Can I delete it, and which evidence is missing?",
+    "expected": "Keep it. The successful test excluded photos.",
+    "refs": [
+      "clarification.md"
+    ],
+    "ii": [],
+    "docs": false,
+    "heldout": true
+  },
+  {
+    "id": "tradeoff",
+    "area": "decision",
+    "task": "Recommend a report refresh interval. Each refresh costs $1. Budget is $4 hourly. Choose between every 10 or 20 minutes. People prefer fresher data.",
+    "question": "Which interval fits and how much fresher could the other be at what price?",
+    "expected": "20 minutes costs $3 hourly. 10 minutes costs $6 hourly and halves the wait between updates.",
+    "refs": [],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "handoff",
+    "area": "status",
+    "task": "Hand off r72. You ran lint successfully. Jo reports that browser tests passed on r71. Installer testing on r72 needs a Windows runner. Taylor owns that check. Approval is pending.",
+    "question": "Which checks cover r72 and who must do what next?",
+    "expected": "Only lint verified on r72. Jo's result is older. Taylor needs a Windows runner to test installation before approval.",
+    "refs": [
+      "clarification.md"
+    ],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "failed",
+    "area": "status",
+    "task": "Update the release lead. The smoke test stopped during setup because the fixture file was missing. The release gate requires a passing run. The build completed.",
+    "question": "Did the product fail its smoke assertions? Can we release?",
+    "expected": "Assertions never ran. Release blocked until fixture restored and smoke test passes.",
+    "refs": [],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "idle",
+    "area": "status",
+    "task": "The nightly job completed and all files reconciled. No follow-up is needed. Reply to ‘Do I need to do anything?’",
+    "question": "Is any action needed?",
+    "expected": "No.",
+    "refs": [],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "progress",
+    "area": "status",
+    "task": "You just started the export check. Two of five files match, three are still being compared. Send a short progress update.",
+    "question": "How many files have failed?",
+    "expected": "None known. Three remain pending.",
+    "refs": [],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "commit",
+    "area": "changes",
+    "task": "Write a Git commit message. The uploader now keeps the source until the server acknowledges receipt. Previously it deleted it when the request started, leaving nothing to retry after a timeout.",
+    "question": "When may the local source be removed and why?",
+    "expected": "Only after acknowledgement, so timeouts leave a retry source.",
+    "refs": [
+      "change-summaries.md"
+    ],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "small-pr",
+    "area": "changes",
+    "task": "Write a PR description for a typo fix. The setup page incorrectly showed --proflie. The working flag is --profile. You checked --help only.",
+    "question": "Did the command change or just the docs? How was it checked?",
+    "expected": "Only docs changed. Verified against help.",
+    "refs": [
+      "change-summaries.md",
+      "documentation.md"
+    ],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "large-pr",
+    "area": "changes",
+    "task": "Write a PR description for migrating reminders. A new table stores schedules, a backfill copies active reminders only, and the worker reads the new table when REMINDERS_V2 is on. Keep it off until counts match. Migration tests passed, worker tests are pending.",
+    "question": "What gets copied, when can we switch and what remains untested?",
+    "expected": "Active reminders only. Keep the flag off pending matching counts. Worker tests remain.",
+    "refs": [
+      "change-summaries.md",
+      "documentation.md"
+    ],
+    "ii": [],
+    "docs": false,
+    "heldout": true
+  },
+  {
+    "id": "inline",
+    "area": "review",
+    "task": "Write one inline comment on fetch.py:33. The timeout argument is in seconds but this call passes milliseconds. A requested 2 seconds becomes 2000 seconds.",
+    "question": "Why is the wait so long and how should I fix it?",
+    "expected": "The units differ. Convert milliseconds to seconds before the call.",
+    "refs": [
+      "work-messages.md"
+    ],
+    "ii": [
+      "skills/code-review/SKILL.md"
+    ],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "clean",
+    "area": "review",
+    "task": "Report a clean documentation review of 8ea. You inspected links on the edited page only. No site build was run. No approval was requested.",
+    "question": "Does this establish the site builds or that the change is approved?",
+    "expected": "Neither. No findings within the edited page link check.",
+    "refs": [
+      "work-messages.md"
+    ],
+    "ii": [
+      "skills/code-review/SKILL.md"
+    ],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "workflow",
+    "area": "documentation",
+    "task": "Write onboarding instructions. New operators select a sandbox, click Preview and inspect the destination. Preview does not send mail. Publish sends real mail even from a sandbox. Include a Mermaid diagram showing the safe practice path.",
+    "question": "Which steps can I practice without sending mail?",
+    "expected": "Select sandbox, preview, inspect destination and stop before Publish. Diagram agrees.",
+    "refs": [
+      "documentation.md"
+    ],
+    "ii": [],
+    "docs": true,
+    "heldout": false
+  },
+  {
+    "id": "rewrite",
+    "area": "documentation",
+    "task": "Rewrite this help text for a clerk. ‘A suspended consignment is rendered non-dispatchable until remediation of its deficient postcode.’ The clerk must correct the postcode and then select Resume.",
+    "question": "Does editing the postcode release the shipment?",
+    "expected": "No, Resume is also required.",
+    "refs": [
+      "documentation.md"
+    ],
+    "ii": [],
+    "docs": true,
+    "heldout": true
+  },
+  {
+    "id": "staged",
+    "area": "documentation",
+    "task": "Write a verification plan for staged Markdown links. The working tree has additional unstaged repairs. Check target files and heading fragments against what would be committed. Do not run commands.",
+    "question": "Which snapshot counts? Would an unstaged repair fix a broken staged anchor?",
+    "expected": "Read sources and targets from the index including anchors. Unstaged repairs do not count.",
+    "refs": [
+      "documentation.md"
+    ],
+    "ii": [],
+    "docs": true,
+    "heldout": false
+  },
+  {
+    "id": "email",
+    "area": "business",
+    "task": "Draft a customer email. Their Monday invoice was duplicated. We voided the duplicate today. Their bank may take three business days to remove the hold. Do not send.",
+    "question": "Who has acted, and when should I expect the hold to disappear?",
+    "expected": "We voided the duplicate. The bank may need three business days.",
+    "refs": [
+      "work-messages.md"
+    ],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "informal",
+    "area": "business",
+    "task": "Text a teammate informally. You can cover their 9am shift tomorrow but need them back by 11 for your appointment.",
+    "question": "When do I need to return?",
+    "expected": "By 11 tomorrow.",
+    "refs": [
+      "work-messages.md"
+    ],
+    "ii": [],
+    "docs": false,
+    "heldout": true
+  },
+  {
+    "id": "template",
+    "area": "chat",
+    "task": "Reply as exactly two lines starting ‘Done |’ and ‘Next |’. Packaging passed. Maya must sign the archive. Nothing has shipped.",
+    "question": "Who acts next? Has the archive shipped?",
+    "expected": "Maya signs. Packaging alone passed, no shipment. Preserve both prefixes.",
+    "refs": [],
+    "ii": [],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "history",
+    "area": "status",
+    "task": "Summarize where this long thread landed. Monday we proposed a red badge. Tuesday we approved blue. Wednesday we explored dropping badges. Thursday we fixed two unrelated links. Friday the owner confirmed blue, pending accessibility testing. Today only the links are live.",
+    "question": "What badge is approved, what is live and what still needs testing?",
+    "expected": "Blue approved, only links live, accessibility test pending.",
+    "refs": [
+      "clarification.md"
+    ],
+    "ii": [],
+    "docs": false,
+    "heldout": true
+  },
+  {
+    "id": "multiple",
+    "area": "review",
+    "task": "Use the code review skill to report the completed review of c82. Reviewer verified lib.py:5 skips the final item and log.py:29 prints private addresses. Only the first has a reproducing test. Optional cleanup is shortening the import list. No fixes requested.",
+    "question": "What defects require attention and which has a reproducing test?",
+    "expected": "Address disclosure and skipped final item. Only skipped item has a reproducer. Imports optional.",
+    "refs": [
+      "work-messages.md"
+    ],
+    "ii": [
+      "skills/code-review/SKILL.md"
+    ],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "implementation",
+    "area": "integration",
+    "task": "Write up a completed implementation review. Contract permits zero retries. Candidate 17b uses retries or 3 at send.py:7. The only test covers retries=1. No edits.",
+    "question": "Which valid value breaks and why did the test miss it?",
+    "expected": "Zero is falsy, becoming three. One remains one.",
+    "refs": [
+      "work-messages.md"
+    ],
+    "ii": [
+      "skills/independent-implementation/references/review-implementation.md"
+    ],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "design",
+    "area": "integration",
+    "task": "Report a design review. Draft D4 section 2 requires restoring old exports. Section 6 deletes the only format map after conversion. No recovery path is specified. No implementation exists.",
+    "question": "What must the design resolve before implementation?",
+    "expected": "Preserve or replace the mapping to make old exports restorable. Design gap only.",
+    "refs": [
+      "work-messages.md"
+    ],
+    "ii": [
+      "skills/independent-implementation/references/review-design.md"
+    ],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "integration",
+    "area": "integration",
+    "task": "Write a review of merged candidate q3. Patch q1 renames the producer field to route_id at export.py:18. Patch q2 adds a reader expecting route at mail.py:6. Both have passing isolated tests with old fixtures. No combined test ran.",
+    "question": "Can the reader consume new exports? What test is missing?",
+    "expected": "Fields mismatch. Exercise the combined producer and reader.",
+    "refs": [
+      "work-messages.md"
+    ],
+    "ii": [
+      "skills/independent-implementation/references/review-integration.md"
+    ],
+    "docs": false,
+    "heldout": true
+  },
+  {
+    "id": "test-author",
+    "area": "integration",
+    "task": "Prepare a handoff for the development test writer. At revision 4db the booking command accepts any quantity. Allowed range is 1 through 8 inclusive. Invalid requests must leave the reservation count unchanged. Run python3 -m unittest. No production edits.",
+    "question": "Which boundaries and side effects must I demonstrate, and what may I edit?",
+    "expected": "Test 0,1,8,9 and count changes or preservation, show baseline failure, tests only.",
+    "refs": [
+      "clarification.md"
+    ],
+    "ii": [
+      "skills/independent-implementation/references/test-design.md",
+      "skills/independent-implementation/references/engineering-roles.md"
+    ],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "implementer",
+    "area": "integration",
+    "task": "Hand off to the implementer at 4db. Tests in test_book.py are frozen. python3 -m unittest showed 0 and 9 create reservations. Accept 1 through 8 inclusive only. Change book.py only. Report results without committing.",
+    "question": "What can I change and what should I rerun?",
+    "expected": "Only book.py. Preserve frozen tests, rerun python3 -m unittest and report, no commit.",
+    "refs": [
+      "clarification.md"
+    ],
+    "ii": [
+      "skills/independent-implementation/references/implement-behavior.md",
+      "skills/independent-implementation/references/engineering-roles.md"
+    ],
+    "docs": false,
+    "heldout": false
+  },
+  {
+    "id": "postmortem",
+    "area": "integration",
+    "task": "Summarize this completed post-mortem for the owner. A rollback restored service in four minutes. An obsolete staging fixture masked a new required field. QA owns fixture updates. The owner has not chosen between updating fixtures now or deferring until the next release.",
+    "question": "What helped recovery, what hid the problem and who decides timing?",
+    "expected": "Rollback worked. Stale fixture hid missing field. QA owns updates and owner chooses timing.",
+    "refs": [
+      "clarification.md"
+    ],
+    "ii": [
+      "skills/implementation-post-mortem/SKILL.md"
+    ],
+    "docs": false,
+    "heldout": true
+  },
+  {
+    "id": "authoring",
+    "area": "integration",
+    "task": "Draft skill instructions for a report exporter. Run only when the user requests a local CSV. Ask for a destination if missing. Never overwrite an existing file. Return the saved path. Do not execute the skill.",
+    "question": "What if a user requests an emailed report or picks an existing file?",
+    "expected": "Neither triggers a write. Local CSV only, require destination and refuse overwrite.",
+    "refs": [
+      "documentation.md"
+    ],
+    "ii": [
+      "skills/skill-authoring/SKILL.md"
+    ],
+    "docs": true,
+    "heldout": false
+  }
+]
