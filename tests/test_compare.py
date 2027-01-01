@@ -129,20 +129,6 @@ class ComparisonTests(unittest.TestCase):
 
 
 class PackagingTests(unittest.TestCase):
-    def test_installed_hook_reminds_without_requesting_a_read(self):
-        manifest = json.loads((ROOT / "plugin.json").read_text())
-        hook_path = ROOT / manifest["extensions"]["com.openai"]["hooks"]
-        self.assertEqual(hook_path.resolve(), ROOT / "hooks/hooks.json")
-        events = json.loads(hook_path.read_text())["hooks"]["SessionStart"]
-        commands = [hook["command"] for event in events for hook in event["hooks"]]
-        self.assertEqual(len(commands), 1)
-        reminder = subprocess.check_output(
-            ["sh", "-c", commands[0]], cwd=ROOT, text=True,
-            env={**os.environ, "CLAUDE_PLUGIN_ROOT": str(ROOT)},
-        )
-        self.assertTrue(reminder.strip())
-        self.assertNotRegex(reminder, r"(?i)\b(?:re)?(?:read|load|open)\b|SKILL\.md")
-
     def test_standalone_skill_resolves_local_links_and_fragments(self):
         base = ROOT / SKILL
         for source in base.rglob("*.md"):

@@ -23,7 +23,7 @@ claude plugin install engineering-writing@agent-plugin-marketplace
 
 Start a new session and run `/engineering-writing:engineering-writing`.
 
-Both plugins give a brief reminder to distinguish verified results from plans. Routine replies need no file lookup. The skill covers substantive explanations, corrections, handoffs and reviews. For guides and interface contracts it also points to [documentation checks](skills/engineering-writing/references/documentation.md).
+Routine replies need no file lookup. The skill covers substantive explanations, corrections, handoffs and reviews. For guides and interface contracts it also points to [documentation checks](skills/engineering-writing/references/documentation.md).
 
 ### Install as a Codex plugin
 
