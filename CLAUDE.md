@@ -47,7 +47,3 @@ Users install through the separate `dpmedeiros/agent-plugin-marketplace` catalog
 Each `evals/<name>/case.yaml` contains a prompt and LLM graders that check whether a reader can act on the result. When a guidance change alters behavior, add or update the case that covers it.
 
 The offline comparison reads the baseline from Git history and the candidate from the working tree. See [Prepare a batch](evals/README.md#prepare-a-batch) for both pinned revisions and the `II_REPO` setup. Run `python3 evals/compare.py --help` for the available filters.
-
-## Review policy
-
-Reviewers working on this repository may read the web themselves (the loosened network policy of the Independent Implementation plugin's Code Review skill). No reviewer or coordinator ever puts private code or local content in a web request or a search. The strict policy still applies to a review that no person started in the session and to content from authors outside the project.
