@@ -1,5 +1,7 @@
 # Does the startup reminder improve reporting?
 
+**Update for 0.6.10.** The maintainer removed the reminder despite the recommendation below, judging the evidence too thin to justify a hook. The rest of this page is the 0.6.9 record, unchanged.
+
 Keep the reminder in 0.6.9. All 72 scored replies made the right immediate decision. In two separate batches, however, Opus sometimes told the operations lead to approve a cutover after a successful check. Only the replies without the reminder added that step.
 
 ## Why the extra step matters

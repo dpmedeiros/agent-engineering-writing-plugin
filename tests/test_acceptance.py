@@ -14,7 +14,7 @@ MODELS = ("gpt-6.3-astra", "claude-opus-5-6")
 
 
 class PackageCompatibility(unittest.TestCase):
-    def test_both_hosts_ship_the_same_skill_with_a_startup_hook(self):
+    def test_both_hosts_ship_the_same_skill_without_hooks(self):
         codex = json.loads((ROOT / "plugin.json").read_text())
         claude = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
         self.assertEqual(codex["version"], claude["version"])
@@ -22,9 +22,8 @@ class PackageCompatibility(unittest.TestCase):
         for manifest in (codex, claude):
             self.assertEqual(manifest["name"], "engineering-writing")
 
-        hook = ROOT / codex["extensions"]["com.openai"]["hooks"]
-        self.assertEqual(hook.resolve(), ROOT / "hooks/hooks.json")
-        self.assertTrue(json.loads(hook.read_text())["hooks"]["SessionStart"])
+        self.assertNotIn("hooks", codex["extensions"]["com.openai"])
+        self.assertFalse((ROOT / "hooks").exists())
         self.assertIn("name: engineering-writing", (ROOT / "skills/engineering-writing/SKILL.md").read_text())
 
 
